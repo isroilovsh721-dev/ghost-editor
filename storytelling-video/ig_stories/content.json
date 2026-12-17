@@ -1,0 +1,47 @@
+{
+  "handle": "@creator.abdulaziz",
+  "days": [
+    {
+      "fact": "Coca-Cola 1886-yilda sotuvga chiqqanda, birinchi yili kuniga o‘rtacha atigi 9 stakan sotilgan.",
+      "quiz": {"q": "Qaysi brendning nomi «yaxshi o‘yna» degan ma’noni beradi?", "opts": ["LEGO", "Mattel", "Hasbro"], "a": 0,
+               "why": "LEGO — daniyacha «leg godt», ya’ni «yaxshi o‘yna» so‘zlaridan olingan."},
+      "quote": {"text": "Qo‘rqoqlar umuman boshlamagan, zaiflar yo‘lda qolib ketgan. Qolganlar — biz.", "who": "Fil Nayt, Nike asoschisi"}
+    },
+    {
+      "fact": "Apple’ning 1976-yildagi birinchi logotipida olma daraxti ostida o‘tirgan Isaak Nyuton tasvirlangan edi.",
+      "quiz": {"q": "Amazon dastlab qanday nomlangan?", "opts": ["Bookstar", "Cadabra", "WebMart"], "a": 1,
+               "why": "Jeff Bezos 1994-yilda kompaniyani «Cadabra» deb ro‘yxatdan o‘tkazgan, keyin nomini Amazon’ga o‘zgartirgan."},
+      "quote": {"text": "Brendingiz — siz xonada yo‘qligingizda odamlar siz haqingizda aytadigan gap.", "who": "Jeff Bezos, Amazon asoschisi"}
+    },
+    {
+      "fact": "Samsung 1938-yilda telefon emas, quritilgan baliq, sabzavot va lag‘mon savdosi bilan boshlangan.",
+      "quiz": {"q": "Starbucks nomi qayerdan olingan?", "opts": ["Asoschining familiyasi", "Kofe navi", "«Mobi Dik» romani"], "a": 2,
+               "why": "Nom «Mobi Dik» romanidagi kema shturmani Starbak ismidan olingan."},
+      "quote": {"text": "Qila olaman deb o‘ylaysizmi, qila olmayman deb o‘ylaysizmi — ikkala holda ham haqsiz.", "who": "Genri Ford, Ford asoschisi"}
+    },
+    {
+      "fact": "Nokia 1865-yilda qog‘oz fabrikasi bo‘lib ochilgan, keyin rezina etik va kabel ishlab chiqargan.",
+      "quiz": {"q": "Nike logotipi (swoosh) necha dollarga chizilgan?", "opts": ["35 $", "3 500 $", "35 000 $"], "a": 0,
+               "why": "1971-yilda talaba Kerolin Devidson uni atigi 35 dollarga chizgan."},
+      "quote": {"text": "Omad — terning mevasi. Qancha ko‘p ter to‘ksangiz, shuncha omadli bo‘lasiz.", "who": "Rey Krok, McDonald’s"}
+    },
+    {
+      "fact": "Google nomi «googol» so‘zidan olingan: bu 1 raqamidan keyin 100 ta nol yozilgan son.",
+      "quiz": {"q": "Qaysi kompaniya 1889-yilda o‘yin kartalari ishlab chiqarishdan boshlagan?", "opts": ["Sega", "Sony", "Nintendo"], "a": 2,
+               "why": "Nintendo Kiotoda qo‘lda chizilgan «hanafuda» kartalari bilan ish boshlagan."},
+      "quote": {"text": "Boshlashning yo‘li — gapirishni to‘xtatib, ishga kirishish.", "who": "Uolt Disney"}
+    },
+    {
+      "fact": "Toyota avtomobildan oldin to‘quv dastgohlari ishlab chiqargan kompaniya edi.",
+      "quiz": {"q": "IKEA nomidagi «I» va «K» harflari nimani bildiradi?", "opts": ["Shahar nomini", "Asoschining ism-familiyasini", "Mebel turini"], "a": 1,
+               "why": "I va K — asoschi Ingvar Kamprad, E va A — u o‘sgan ferma va qishloq nomlari."},
+      "quote": {"text": "Muvaffaqiyat — 99 foiz muvaffaqiyatsizlikdan iborat.", "who": "Soichiro Honda, Honda asoschisi"}
+    },
+    {
+      "fact": "McDonald’s’ni dunyo tarmog‘iga aylantirgan Rey Krok bu ishni 52 yoshida, milkshake mikserlari sotuvchisi bo‘lib yurganida boshlagan.",
+      "quiz": {"q": "Pepsi dastlab qanday nomlangan?", "opts": ["Brad’s Drink", "Cola Royal", "Pep Water"], "a": 0,
+               "why": "1893-yilda dorixonachi Kaleb Bredhem uni «Brad’s Drink» deb atagan."},
+      "quote": {"text": "Yangilik yetakchini ergashuvchidan ajratib turadi.", "who": "Stiv Jobs, Apple asoschisi"}
+    }
+  ]
+}
