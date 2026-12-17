@@ -12,7 +12,7 @@ RUDI = ("Rudi (a confident stick-figure salesman: round white head, slicked-back
 SCENES = [
  ("s00", "[dramatically] Bitta kichik shaharchada ikki raqib gigant tug‘ilgan. Ularni esa... ikki tug‘ishgan aka-uka yaratgan.",
   f"Split composition down the middle. Left half: {ADI} holding up a sports shoe with three diagonal stripes, glaring to the right. Right half: {RUDI} holding up a sports shoe with one curved stripe, glaring to the left. A jagged lightning-bolt crack divides them, small old Bavarian town rooftops behind each of them, dramatic warm light.",
-  {"hook": True, "trig": "aka-uka"}),
+  {"hook": True, "trig": "ularni"}),
  ("s01", "Yigirmanchi yillar. Aka-uka Adolf va Rudolf Dassler onasining kir yuvish xonasida poyabzal tikishni boshlashadi.",
   f"A small cramped 1920s German laundry room turned into a workshop: washing tubs, laundry hanging on a line, a wooden workbench with leather pieces, nails and a cobbler's last. {ADI} stitches a leather shoe, {RUDI} stands beside him counting a few coins. Warm window light.",
   {"stamp": ["1924-YIL", "GERMANIYA"]}),
