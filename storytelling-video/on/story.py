@@ -16,7 +16,7 @@ bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
 d = ImageDraw.Draw(bg)
 def ct(y, txt, ft, fill, sw=6):
     d.text((W / 2, y), txt, font=ft, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=(0, 0, 0))
-ct(520, "BUGUN SOAT 21:00 DA", f(BANG, 120), (255, 214, 64))
+ct(520, "BUGUN SOAT 20:30 DA", f(BANG, 120), (255, 214, 64))
 ct(660, "YANGI VIDEO!", f(BANG, 150), (255, 255, 255))
 ct(860, "On Cloud qanday paydo bo‘lgan?", f(MONT, 56, "ExtraBold"), (255, 255, 255), 4)
 ct(940, "To‘liq tarix — profilimizda", f(MONT, 52, "Bold"), (230, 230, 230), 4)
