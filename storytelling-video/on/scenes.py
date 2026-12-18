@@ -20,13 +20,13 @@ SCENES = [
   {"hook": True, "trig": "bog‘"}),
  ("s01", "Olivye Bernxard — Shveysariyalik professional sportchi, Ironman musobaqalari g‘olibi.",
   f"{OLI} crosses a finish line in a scenic Swiss mountain triathlon race, arms raised, snowy Alps and a blue lake behind him, crowd with red flags cheering.",
-  {"stamp": ["SHVEYSARIYA"]}),
+  {"stamp": ["SHVEYSARIYA", "OLIVYE BERNXARD"]}),
  ("s02", "Ammo yillar o‘tib, yugurish uning oyoqlariga og‘riq bera boshlaydi.",
   f"{OLI} sits on a bench beside a mountain running trail holding his aching knee, an ice pack on his ankle, red pain lines around his leg, grey cloudy sky. Tired, worried mood.",
   {}),
  ("s03", "Bir kuni u oddiy bog‘ shlangini bo‘laklarga kesib, krossovka tagiga yopishtiradi.",
   f"A cluttered Swiss garage workshop: {OLI} sits at a workbench, cutting a green garden hose into short rings with big scissors and gluing the rings in a row onto the sole of an old running shoe. Glue tube, tape, tools around. Warm lamp light.",
-  {"stamp": ["2009-YIL"], "badge": "QIZIQ FAKT"}),
+  {"stamp": ["2009-YIL", "BIRINCHI PROTOTIP"]}),
  ("s04", "[excited] Yugurib ko‘radi — va xuddi bulut ustida yugurayotgandek his qiladi!",
   f"{OLI} joyfully runs along a mountain road wearing the shoes with green hose rings under the soles; under his feet puffy white clouds appear with every step, sun rays bursting through, birds flying. Light, dreamy mood.",
   {"flash": True, "trig": "bulut"}),
@@ -62,7 +62,7 @@ SCENES = [
   {"punch": True, "flash": True, "shake": 8, "trig": "yetti"}),
  ("s15", "Bugun On krossovkalarini sportchilar ham, yulduzlar ham kiyadi. Hammasi esa... bitta bog‘ shlangidan boshlangan.",
   f"Golden-hour city marathon: hundreds of stick-figure runners wearing white pod-soled shoes stream across a bridge toward a giant glowing billboard (blank) on a skyscraper; in the foreground {OLI} smiles and holds up a small cut ring of green garden hose to the camera.",
-  {"punchline": True, "trig": "shlangidan"}),
+  {"punchline": True, "trig": "bitta"}),
 ]
 OUTRO_VO = ("Sizga yoqdimi? Bunday qiziqarli tarixlarni o‘tkazib yubormaslik uchun «Kreator Abdulaziz» "
             "sahifamizga obuna bo‘ling, layk bosing va do‘stlaringizga ulashing!")

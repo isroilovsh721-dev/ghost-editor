@@ -1,6 +1,8 @@
 # On (On Cloud) — fon musiqasi kod bilan (kinematografik, vazmin). ~112 s, keyin mix'da moslanadi.
 import numpy as np, wave, subprocess, os
-SR = 44100; DUR = 112.0; BPM = 80; BEAT = 60 / BPM; BAR = 4 * BEAT
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from timeline import STARTS, OUTRO_START, TOTAL
+SR = 44100; DUR = TOTAL + 0.5; BPM = 80; BEAT = 60 / BPM; BAR = 4 * BEAT
 D = os.path.dirname(os.path.abspath(__file__)) + "/"
 rng = np.random.default_rng(7)
 N = int(DUR * SR); L = np.zeros(N, np.float32); R = np.zeros(N, np.float32)
@@ -73,46 +75,62 @@ def pads(t0, chords, g=1.0):
         add(t0 + ci * BAR, strings([n + 12 for n in CH[c]], BAR + 1.0, g), 1, 0)
         add(t0 + ci * BAR, cello(BASS[c], BAR + .4, g * .9))
 
-t = 0.0
-# 1) Hook (0–9 s): drone + roll + hit
-add(0, strings([45, 52, 57], 9.5, .8, att=2.5)); add(0, cello(33, 9.0, .8))
-add(3.5, roll(3.6, 1.0)); add(7.1, timp(33, 3, 1.3)); add(7.1, crash(.6))
-t = 9.0
-# 2) Hopeful start (9–33): piano arps + soft pad
-prog = ["Am", "F", "C", "G"] * 2
-arps(t, prog, .9); pads(t + BAR * 4, prog[4:], .6)
-t += BAR * 8          # 33
-# 3) Pain / rejection (33–51): tense
-tense = ["Dm", "Am", "E", "Am", "Dm", "E"]
-for ci, c in enumerate(tense):
-    add(t + ci * BAR, strings([n for n in CH[c]], BAR + .8, .9), 1)
-    add(t + ci * BAR, cello(BASS[c] - 12 if BASS[c] > 40 else BASS[c], BAR + .5, 1.1))
-    add(t + ci * BAR, piano(CH[c][0] + 24, 3, .6), 1, .3)
-heartbeat(t, t + BAR * 6, .9)
-add(t + BAR * 6 - 3, swell(3, .8))
-t += BAR * 6          # 51
-# 4) Build: founding & growth (51–81) running pulse
-build = ["F", "G", "Am", "C", "F", "G", "Em", "Am", "F", "G"]
-arps(t, build, 1.0); pads(t, build, .9)
-for b in range(len(build) * 8):
-    x = t + b * BEAT / 2
-    add(x, shaker(1 + .5 * (b % 2 == 0)), 1, .3)
-    if b % 4 == 0: add(x, kick(.5 + .3 * b / (len(build) * 8)))
-add(t + BAR * len(build) - 3, swell(3, 1.0)); add(t + BAR * len(build) - 2.4, roll(2.4, .8))
-t += BAR * len(build) # 81
-# 5) Triumph (81–102): full, brighter
-tri = ["C", "G", "Am", "F", "C", "G", "F"]
-add(t, timp(36, 3, 1.4)); add(t, crash(.9))
-arps(t, tri, 1.1, pattern=(0, 2, 3, 2, 1, 2, 3, 2)); pads(t, tri, 1.3)
-for ci, c in enumerate(tri):
-    add(t + ci * BAR, strings([n + 24 for n in CH[c][:2]], BAR + .8, .7), 1)   # high violins
-for b in range(len(tri) * 8):
-    x = t + b * BEAT / 2; add(x, shaker(1.3), 1, .3)
-    if b % 2 == 0: add(x, kick(.8 if b % 8 == 0 else .5))
-t += BAR * len(tri)   # 102
-# 6) Resolve (102–112)
-add(t, strings([48, 55, 60, 64, 67], 10.0, 1.2, att=.4)); add(t, cello(36, 9.5, 1.0))
-add(t, piano(72, 6, 1.0)); add(t, piano(76, 6, .8), 1, .3); add(t, piano(79, 6, .7), 1, -.3); add(t, timp(36, 3, 1.0))
+
+S = STARTS + [OUTRO_START]
+def arps2(t0, t1, chords, g=1.0, pattern=(0, 1, 2, 1, 3, 1, 2, 1)):
+    cd = (t1 - t0) / len(chords); st = cd / len(pattern)
+    for ci, c in enumerate(chords):
+        notes = CH[c] + [CH[c][0] + 12]
+        for i, p in enumerate(pattern):
+            add(t0 + ci * cd + i * st, piano(notes[p % len(notes)] + 12, 2.0, .8 + .2 * (i == 0)), g, pan=-.2 + .4 * (i % 2))
+def pads2(t0, t1, chords, g=1.0, high=False):
+    cd = (t1 - t0) / len(chords)
+    for ci, c in enumerate(chords):
+        add(t0 + ci * cd, strings([n + 12 for n in CH[c]], cd + 1.0, g), 1)
+        add(t0 + ci * cd, cello(BASS[c], cd + .4, g * .9))
+        if high: add(t0 + ci * cd, strings([n + 24 for n in CH[c][:2]], cd + .8, g * .55), 1)
+def tense2(t0, t1, chords, g=1.0):
+    cd = (t1 - t0) / len(chords)
+    for ci, c in enumerate(chords):
+        add(t0 + ci * cd, strings(CH[c], cd + .8, .9 * g), 1)
+        add(t0 + ci * cd, cello(BASS[c] - 12 if BASS[c] > 40 else BASS[c], cd + .5, 1.1 * g))
+        add(t0 + ci * cd, piano(CH[c][0] + 24, 3, .6), 1, .3)
+    x = t0
+    while x < t1 - .3: add(x, kick(.55 * g)); add(x + .28, kick(.38 * g)); x += 1.5
+def pulse(t0, t1, step, g=1.0, kick_every=4):
+    n = int((t1 - t0) / step)
+    for b in range(n):
+        x = t0 + b * step; add(x, shaker(g * (1 + .5 * (b % 2 == 0))), 1, .3)
+        if b % kick_every == 0: add(x, kick(.45 + .35 * b / max(1, n)))
+
+# A hook (s00)
+add(0, strings([45, 52, 57], S[1] + 1, .8, att=1.5)); add(0, cello(33, S[1] + .5, .8))
+add(S[1] - 2.6, roll(2.6, 1.0))
+# B hopeful champion (s01)
+add(S[1], timp(36, 2.5, 1.0)); arps2(S[1], S[2], ["C", "G"], .9); pads2(S[1], S[2], ["C", "G"], .6)
+# C pain (s02)
+tense2(S[2], S[3], ["Am", "E"], .9)
+# D invention -> joy (s03, s04)
+arps2(S[3], S[4], ["Am", "F"], .8, pattern=(0, 2, 1, 2, 3, 2, 1, 2))
+add(S[4], swell(.01, 0)); add(S[4] - 1.2, swell(1.2, .7))
+arps2(S[4], S[5], ["C", "G"], 1.0); pads2(S[4], S[5], ["C", "G"], .9, high=True)
+# E rejection (s05)
+tense2(S[5], S[6], ["Dm", "E"], 1.0); add(S[6] - 2.0, swell(2.0, .8))
+# F founding & growth (s06..s10) running pulse
+bld = ["F", "G", "Am", "C", "F", "G", "Em", "Am", "F", "G"]
+arps2(S[6], S[11], bld, 1.0); pads2(S[6], S[11], bld, .85)
+pulse(S[6], S[11], (S[11] - S[6]) / (len(bld) * 8))
+add(S[11] - 2.4, roll(2.4, .8)); add(S[11] - 3, swell(3, 1.0))
+# G triumph (s11..s15)
+tri = ["C", "G", "Am", "F", "C", "G", "Am", "F", "C", "G"]
+add(S[11], timp(36, 3, 1.4)); add(S[11], crash(.9))
+arps2(S[11], S[16], tri, 1.1, pattern=(0, 2, 3, 2, 1, 2, 3, 2)); pads2(S[11], S[16], tri, 1.25, high=True)
+pulse(S[11], S[16], (S[16] - S[11]) / (len(tri) * 8), 1.3, kick_every=2)
+add(S[14], crash(.8)); add(S[14], timp(33, 3, 1.3))
+# H resolve (outro)
+d = DUR - S[16]
+add(S[16], strings([48, 55, 60, 64, 67], d, 1.2, att=.4)); add(S[16], cello(36, d - .3, 1.0))
+add(S[16], piano(72, 6, 1.0)); add(S[16], piano(76, 6, .8), 1, .3); add(S[16], piano(79, 6, .7), 1, -.3); add(S[16], timp(36, 3, 1.0))
 
 # reverb (FFT convolution with decaying noise IR)
 def reverb(x, secs=2.2, wet=.25):
@@ -121,10 +139,10 @@ def reverb(x, secs=2.2, wet=.25):
     y = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
     return x + wet * y
 L2, R2 = reverb(L), reverb(R)
-fade = np.minimum(1, (DUR - np.arange(N) / SR) / 4.0); L2 *= fade; R2 *= fade
+fade = np.minimum(1, (DUR - np.arange(N) / SR) / 2.0); L2 *= fade; R2 *= fade
 st = np.stack([L2, R2], 1); st /= np.abs(st).max() / .9
 with wave.open(D + "music_raw.wav", "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", D + "music_raw.wav", "-af", "loudnorm=I=-16:TP=-1.5",
-                "-ar", "44100", "-b:a", "192k", D + "on_music.mp3"], check=True)
+                "-ar", "44100", "-b:a", "192k", D + "audio/music.mp3"], check=True)
 print("ok")
