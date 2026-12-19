@@ -12,7 +12,7 @@ Vaju = 0
 Mastava = 0
 Sirniy sup = 0
 Manti = 0
-Bifstroganov = 0
+Bifstrogan = 0
 Bifshteks = 0
 
 ## 🥟 Somsalar
