@@ -255,6 +255,9 @@ def posted(kind, ref_id):
 # ---------- stol rejimi ----------
 def set_user_table(user_id, table_no):
     with closing(conn()) as c, c:
+        r = c.execute("SELECT table_no, since FROM user_tables WHERE user_id=?", (user_id,)).fetchone()
+        if r and r["table_no"] == table_no and time.time() - r["since"] <= TABLE_TTL:
+            return  # o'sha stolning QR'ini qayta skanerlash hisobni nolga tushirmaydi
         c.execute("INSERT OR REPLACE INTO user_tables VALUES (?, ?, ?)", (user_id, table_no, int(time.time())))
 
 
