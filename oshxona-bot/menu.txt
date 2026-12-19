@@ -1,0 +1,49 @@
+# Meros menyusi. Har qator: Taom nomi = narxi (so'mda, faqat raqam)
+# "## Bo'lim" — yangi bo'lim. Narxi 0 bo'lgan taom mijozga ko'rinmaydi.
+# O'zgartirgandan keyin: python import_menu.py
+
+## 🍜 Issiq taomlar
+Lag'mon = 0
+Qovurma lag'mon = 0
+Osh = 0
+Teftel = 0
+Qo'y sho'rva = 0
+Vaju = 0
+Mastava = 0
+Sirniy sup = 0
+Manti = 0
+Bifstroganov = 0
+Bifshteks = 0
+
+## 🥟 Somsalar
+Mol go'shtli somsa = 0
+Qo'y go'shtli somsa = 0
+Tovuq sirli somsa = 0
+Oshqovoq somsa = 0
+Ko'kat somsa = 0
+Kartoshka somsa = 0
+Tovuq oyoqcha = 0
+
+## 🍢 Kaboblar
+Qiyma kabob = 0
+Mol burda = 0
+Qo'y burda = 0
+Baliq kabob = 0
+Jigar kabob = 0
+Tovuq kabob = 0
+Tovuq qanotcha = 0
+
+## 🥗 Salatlar
+Sveji = 0
+Suzma = 0
+Pomidor sok = 0
+Tuzlamalar = 0
+
+## 🥤 Ichimliklar
+Ko'k choy = 0
+Qora choy = 0
+Novvot choy (limon) = 0
+Kompot = 0
+Pepsi / Cola / Fanta = 0
+Lipton / Fuse tea = 0
+Mineral suv = 0
