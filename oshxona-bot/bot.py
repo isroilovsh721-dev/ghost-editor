@@ -41,7 +41,11 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 ADMIN_IDS = {int(x) for x in re.findall(r"-?\d+", os.environ.get("ADMIN_IDS", ""))}
 ORDERS_CHAT_ID = int(os.environ.get("ORDERS_CHAT_ID", "0") or 0)
 NAME = os.environ.get("OSHXONA_NAME", "Oshxona")
-TZ = ZoneInfo("Asia/Tashkent")
+try:
+    TZ = ZoneInfo("Asia/Tashkent")
+except Exception:  # tzdata yo'q (masalan, Termux): Toshkent = UTC+5, yozgi vaqt yo'q
+    from datetime import timedelta, timezone
+    TZ = timezone(timedelta(hours=5))
 
 router = Router()
 
