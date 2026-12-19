@@ -2,6 +2,8 @@
 
 Mijoz: menyu → savat → yetkazib berish / olib ketish → kartaga to'lov + chek rasmi.
        Stol band qilish. Buyurtmalarim.
+Stol rejimi: stoldagi QR-kod / NFC stiker t.me/<bot>?start=table_N ni ochadi → buyurtma manzil/telefonsiz
+       to'g'ridan-to'g'ri oshxonaga "STOL N" bo'lib boradi; ofitsiantni chaqirish va hisobni so'rash tugmalari.
 Oshxona: har bir buyurtma va bron guruhga va admin(lar)ga keladi, holat tugmalari bilan.
 Admin: /admin — kategoriya, taom, narx, rasm, "tugadi" belgisi, karta, yetkazish narxi, aloqa.
 """
@@ -17,10 +19,11 @@ from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import (CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton,
-                           Message, ReplyKeyboardMarkup, ReplyKeyboardRemove)
+from aiogram.types import (BufferedInputFile, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup,
+                           InputMediaDocument, KeyboardButton, Message, ReplyKeyboardMarkup, ReplyKeyboardRemove)
 
 import db
+import qr_cards
 
 
 # ======================= sozlamalar =======================
@@ -77,10 +80,14 @@ def rkb(rows, one_time=False):
 B_MENU, B_CART, B_BOOK, B_ORDERS, B_CONTACT, B_ADMIN = (
     "🍽 Menyu", "🛒 Savat", "📅 Stol band qilish", "📦 Buyurtmalarim", "📞 Aloqa", "⚙️ Admin panel")
 B_CANCEL, B_SKIP = "❌ Bekor qilish", "➡️ O‘tkazib yuborish"
+B_WAITER, B_BILL, B_LEAVE = "🙋 Ofitsiantni chaqirish", "🧾 Hisobni so‘rash", "🚪 Stoldan chiqish"
 
 
 def main_kb(uid):
-    rows = [[B_MENU, B_CART], [B_BOOK, B_ORDERS], [B_CONTACT]]
+    if db.user_table(uid):
+        rows = [[B_MENU, B_CART], [B_WAITER, B_BILL], [B_ORDERS, B_LEAVE]]
+    else:
+        rows = [[B_MENU, B_CART], [B_BOOK, B_ORDERS], [B_CONTACT]]
     if is_admin(uid):
         rows.append([B_ADMIN])
     return rkb(rows)
@@ -96,6 +103,21 @@ TIME_RE = re.compile(r"^([01]?\d|2[0-3])[:.]([0-5]\d)$")
 @router.message(CommandStart())
 async def start(m: Message, state: FSMContext):
     await state.clear()
+    arg = (m.text or "").split(maxsplit=1)[1:] or [""]
+    tm = re.fullmatch(r"table_(\d{1,3})", arg[0])
+    if tm:
+        n = int(tm.group(1))
+        limit = int(db.get_setting("tables") or 0)
+        if n < 1 or (limit and n > limit):
+            return await m.answer("Bu stol raqami topilmadi. Ofitsiantga murojaat qiling.",
+                                  reply_markup=main_kb(m.from_user.id))
+        db.set_user_table(m.from_user.id, n)
+        return await m.answer(f"Assalomu alaykum! <b>{esc(NAME)}</b>ga xush kelibsiz 👋\n\n"
+                              f"🪑 Siz <b>{n}-stol</b>dasiz.\n"
+                              "🍽 Menyudan tanlang — buyurtma to‘g‘ridan-to‘g‘ri oshxonaga boradi va "
+                              "stolingizga olib kelinadi. Manzil ham, telefon ham shart emas.\n\n"
+                              "🙋 Ofitsiant kerak bo‘lsa yoki 🧾 hisobni so‘ramoqchi bo‘lsangiz — pastdagi tugmalar.",
+                              reply_markup=main_kb(m.from_user.id))
     await m.answer(f"Assalomu alaykum! <b>{esc(NAME)}</b> botiga xush kelibsiz 👋\n\n"
                    "Bu yerda taom buyurtma qilishingiz yoki stol band qilishingiz mumkin.",
                    reply_markup=main_kb(m.from_user.id))
@@ -283,6 +305,13 @@ async def cb_checkout(cb: CallbackQuery, state: FSMContext):
     if not items:
         return await cb.answer("Savat bo‘sh", show_alert=True)
     await state.clear()
+    tbl = db.user_table(cb.from_user.id)
+    if tbl:
+        await state.update_data(kind="table", table_no=tbl[0], phone="")
+        await state.set_state(Checkout.comment)
+        await cb.message.answer(f"🪑 {tbl[0]}-stol uchun buyurtma.\n💬 Izoh bormi? (masalan: piyozsiz, achchiq bo‘lmasin)",
+                                reply_markup=rkb([[B_SKIP], [B_CANCEL]]))
+        return await cb.answer()
     await state.set_state(Checkout.kind)
     await cb.message.answer("Buyurtmani qanday olasiz?", reply_markup=rkb([[B_DELIVERY, B_PICKUP], [B_CANCEL]]))
     await cb.answer()
@@ -366,6 +395,8 @@ async def co_comment(m: Message, state: FSMContext):
     fee = int(db.get_setting("delivery_fee") or 0) if data["kind"] == "delivery" else 0
     total = subtotal + fee
     await state.update_data(total=total, fee=fee)
+    if data["kind"] == "table":
+        return await finish_order(m, state, receipt=None)
     lines = ["🧾 <b>Buyurtmangiz:</b>\n"] + [f"• {esc(n)} × {q} = {som(p * q)}" for n, p, q in items]
     if fee:
         lines.append(f"• Yetkazib berish = {som(fee)}")
@@ -408,15 +439,92 @@ async def finish_order(m: Message, state: FSMContext, receipt):
     oid = db.create_order(
         user_id=m.from_user.id, user_name=m.from_user.full_name, kind=data["kind"], items=items,
         subtotal=subtotal, delivery_fee=fee, total=subtotal + fee, address=data.get("address"),
-        lat=data.get("lat"), lon=data.get("lon"), pickup_time=data.get("pickup_time"), phone=data["phone"],
-        comment=data.get("comment"), receipt=receipt, status="pay_check" if receipt else "new")
+        lat=data.get("lat"), lon=data.get("lon"), pickup_time=data.get("pickup_time"), phone=data.get("phone", ""),
+        comment=data.get("comment"), receipt=receipt, status="pay_check" if receipt else "new",
+        table_no=data.get("table_no"))
     db.cart_clear(m.from_user.id)
     await state.clear()
+    if data["kind"] == "table":
+        await m.answer(f"✅ Buyurtma #{oid} oshxonaga yuborildi! 👨‍🍳\nTayyor bo‘lgach, {data['table_no']}-stolga "
+                       "olib kelamiz. Holatini shu yerda ko‘rib turasiz.", reply_markup=main_kb(m.from_user.id))
+        return await post_order(m.bot, oid)
     await m.answer(f"✅ Buyurtmangiz qabul qilindi! Raqami: <b>#{oid}</b>\n\n"
                    + ("To‘lovingiz tekshirilgach, holat haqida shu yerga xabar beramiz."
                       if receipt else "Tez orada siz bilan bog‘lanamiz."),
                    reply_markup=main_kb(m.from_user.id))
     await post_order(m.bot, oid)
+
+
+# ======================= stol rejimi: ofitsiant, hisob =======================
+CALL_COOLDOWN = 60          # bir stol bir xil chaqiruvni 60 soniyada bir marta yubora oladi
+_last_call = {}
+
+
+async def table_call(m: Message, kind):
+    tbl = db.user_table(m.from_user.id)
+    if not tbl:
+        return await m.answer("Stol rejimi tugagan. Stoldagi QR-kodni qayta skanerlang.",
+                              reply_markup=main_kb(m.from_user.id))
+    n, since = tbl
+    key = (m.from_user.id, kind)
+    now = dt.datetime.now().timestamp()
+    if now - _last_call.get(key, 0) < CALL_COOLDOWN:
+        return await m.answer("⏳ So‘rovingiz yuborilgan, ofitsiant tez orada keladi.")
+    _last_call[key] = now
+    if kind == "waiter":
+        text = f"🙋 <b>STOL {n}</b> — ofitsiant chaqirilmoqda!"
+        reply = "🙋 Ofitsiant chaqirildi, hozir keladi!"
+    else:
+        orders = db.table_orders(m.from_user.id, n, since)
+        total = sum(o["total"] for o in orders)
+        lines = [f"🧾 <b>STOL {n}</b> — hisob so‘ramoqda"]
+        lines += [f"• #{o['id']}: {som(o['total'])}" for o in orders]
+        lines.append(f"<b>Jami (bot orqali): {som(total)}</b>" if orders else "Bot orqali buyurtma yo‘q.")
+        text = "\n".join(lines)
+        reply = (f"🧾 Hisob so‘raldi. Bot orqali buyurtmalaringiz: <b>{som(total)}</b>\n"
+                 "Ofitsiant hisobni olib keladi. Naqd yoki karta orqali to‘lashingiz mumkin."
+                 if orders else "🧾 Hisob so‘raldi, ofitsiant hozir keladi.")
+    kb = ikb([[("✅ Boryapman", f"wc:{m.from_user.id}:{n}")]])
+    for chat in staff_chats():
+        try:
+            await m.bot.send_message(chat, text, reply_markup=kb)
+        except Exception as e:
+            logging.warning("Chaqiruvni %s ga yuborib bo‘lmadi: %s", chat, e)
+    await m.answer(reply)
+
+
+@router.message(F.text == B_WAITER)
+async def call_waiter(m: Message):
+    await table_call(m, "waiter")
+
+
+@router.message(F.text == B_BILL)
+async def ask_bill(m: Message):
+    await table_call(m, "bill")
+
+
+@router.message(F.text == B_LEAVE)
+async def leave_table(m: Message, state: FSMContext):
+    await state.clear()
+    db.clear_user_table(m.from_user.id)
+    await m.answer("Tashrifingiz uchun rahmat! 😊 Yana kutib qolamiz.", reply_markup=main_kb(m.from_user.id))
+
+
+@router.callback_query(F.data.startswith("wc:"))
+async def cb_waiter_coming(cb: CallbackQuery):
+    if not can_manage(cb):
+        return await cb.answer("Ruxsat yo‘q", show_alert=True)
+    _, uid, n = cb.data.split(":")
+    try:
+        await cb.message.edit_text((cb.message.html_text or cb.message.text or "")
+                                   + f"\n\n✅ {esc(cb.from_user.full_name)} boryapti")
+    except Exception:
+        pass
+    try:
+        await cb.bot.send_message(int(uid), f"🏃 Ofitsiant {n}-stolga kelyapti!")
+    except Exception:
+        pass
+    await cb.answer("Mijozga xabar berildi")
 
 
 # ======================= buyurtma holatlari =======================
@@ -426,6 +534,7 @@ STATUS = {
     "accepted": "👨‍🍳 Qabul qilindi, tayyorlanmoqda",
     "on_way": "🚚 Yo‘lda",
     "ready": "🛍 Tayyor, olib ketishingiz mumkin",
+    "served": "🍽 Stolga olib borildi",
     "done": "🎉 Yakunlandi",
     "rejected": "❌ Bekor qilindi",
 }
@@ -434,12 +543,21 @@ CUSTOMER_MSG = {
     "on_way": "🚚 Buyurtma #{id} yo‘lga chiqdi!",
     "ready": "🛍 Buyurtma #{id} tayyor! Olib ketishingiz mumkin.",
     "done": "🎉 Buyurtma #{id} yakunlandi. Yoqimli ishtaha! Yana kutib qolamiz 😊",
+    "served": "🍽 Buyurtma #{id} stolingizga olib borildi. Yoqimli ishtaha! 😊",
     "rejected": "❌ Buyurtma #{id} bekor qilindi. Savollar bo‘lsa, biz bilan bog‘laning: " + "{contact}",
 }
 
 
 def order_text(o):
     items = json.loads(o["items"])
+    if o["kind"] == "table":
+        lines = [f"🪑🪑 <b>STOL {o['table_no']}</b> 🪑🪑", f"<b>Buyurtma #{o['id']}</b> — zalda",
+                 f"Holat: <b>{STATUS.get(o['status'], o['status'])}</b>\n"]
+        lines += [f"• {esc(n)} × {q} = {som(p * q)}" for n, p, q in items]
+        lines.append(f"<b>Jami: {som(o['total'])}</b>")
+        if o["comment"]:
+            lines.append(f"💬 {esc(o['comment'])}")
+        return "\n".join(lines)
     kind = "🚚 Yetkazib berish" if o["kind"] == "delivery" else "🏃 Olib ketish"
     lines = [f"<b>Buyurtma #{o['id']}</b> — {kind}", f"Holat: <b>{STATUS.get(o['status'], o['status'])}</b>\n"]
     lines += [f"• {esc(n)} × {q} = {som(p * q)}" for n, p, q in items]
@@ -460,6 +578,14 @@ def order_text(o):
 
 def order_kb(o):
     oid, s = o["id"], o["status"]
+    if o["kind"] == "table":
+        if s == "new":
+            return ikb([[("👨‍🍳 Qabul qilindi", f"os:{oid}:accepted")], [("❌ Rad etish", f"os:{oid}:rejected")]])
+        if s == "accepted":
+            return ikb([[("🍽 Stolga olib borildi", f"os:{oid}:served")]])
+        if s == "served":
+            return ikb([[("✅ Yakunlandi", f"os:{oid}:done")]])
+        return None
     if s in ("new", "pay_check"):
         return ikb([[("✅ To‘lov tasdiqlandi", f"os:{oid}:accepted")], [("❌ Rad etish", f"os:{oid}:rejected")]])
     if s == "accepted":
@@ -505,7 +631,8 @@ def can_manage(cb: CallbackQuery):
 
 
 ALLOWED = {"new": {"accepted", "rejected"}, "pay_check": {"accepted", "rejected"},
-           "accepted": {"on_way", "ready", "rejected"}, "on_way": {"done"}, "ready": {"done"}}
+           "accepted": {"on_way", "ready", "served", "rejected"}, "on_way": {"done"}, "ready": {"done"},
+           "served": {"done"}}
 
 
 @router.callback_query(F.data.startswith("os:"))
@@ -516,7 +643,8 @@ async def cb_order_status(cb: CallbackQuery):
     o = db.order(int(oid))
     if not o:
         return await cb.answer("Buyurtma topilmadi", show_alert=True)
-    wrong_kind = (new == "on_way" and o["kind"] != "delivery") or (new == "ready" and o["kind"] != "pickup")
+    wrong_kind = ((new == "on_way" and o["kind"] != "delivery") or (new == "ready" and o["kind"] != "pickup")
+                  or (new == "served" and o["kind"] != "table"))
     if new not in ALLOWED.get(o["status"], set()) or wrong_kind:
         return await cb.answer("Bu buyurtma holati allaqachon o‘zgargan", show_alert=True)
     db.set_order_status(o["id"], new)
@@ -524,6 +652,8 @@ async def cb_order_status(cb: CallbackQuery):
     text = order_text(o) + f"\n\n✍️ {esc(cb.from_user.full_name)}"
     await refresh_posts(cb.bot, "order", o["id"], text, order_kb(o), has_media=bool(o["receipt"]))
     msg = CUSTOMER_MSG.get(new)
+    if o["kind"] == "table" and new == "accepted":
+        msg = "👨‍🍳 Buyurtma #{id} qabul qilindi va tayyorlanmoqda!"
     if msg:
         try:
             await cb.bot.send_message(o["user_id"], msg.format(id=o["id"], contact=db.get_setting("contact")))
@@ -685,15 +815,18 @@ class Adm(StatesGroup):
     card_owner = State()
     fee = State()
     contact = State()
+    tables = State()
 
 
 def admin_home():
     fee = int(db.get_setting("delivery_fee") or 0)
     card = db.get_setting("card") or "kiritilmagan"
-    text = (f"⚙️ <b>Admin panel</b>\n\n💳 Karta: <code>{esc(card)}</code>\n🚚 Yetkazish narxi: {som(fee)}")
+    tables = int(db.get_setting("tables") or 0)
+    text = (f"⚙️ <b>Admin panel</b>\n\n💳 Karta: <code>{esc(card)}</code>\n🚚 Yetkazish narxi: {som(fee)}\n"
+            f"🪑 Stollar: {tables or 'kiritilmagan'}")
     return text, ikb([[("📂 Bo‘limlar", "a:cats"), ("🍲 Taomlar", "a:items")],
                       [("💳 Karta", "a:card"), ("🚚 Yetkazish narxi", "a:fee")],
-                      [("📞 Aloqa matni", "a:contact")]])
+                      [("📞 Aloqa matni", "a:contact"), ("🪑 Stollar va QR", "a:tables")]])
 
 
 @router.message(Command("admin"))
@@ -789,6 +922,19 @@ async def adm_cb(cb: CallbackQuery, state: FSMContext):
     if act == "fee":
         await state.set_state(Adm.fee)
         return await cb.message.answer("🚚 Yetkazib berish narxini yozing (bepul bo‘lsa 0):", reply_markup=CANCEL_KB)
+    if act == "tables":
+        n = int(db.get_setting("tables") or 0)
+        return await replace(cb, f"🪑 <b>Stollar</b>: {n or 'kiritilmagan'}\n\n"
+                             "Har bir stol uchun QR karta chiqaraman: chop etib stolga qo‘ying. "
+                             "Mijoz kamerani tutsa, bot shu stol raqami bilan ochiladi.",
+                             ikb([[("✏️ Stollar sonini kiritish", "a:settables")]]
+                                 + ([[("🖨 QR kartalarni olish", "a:qr")]] if n else [])
+                                 + [[("⬅️ Orqaga", "a:home")]]))
+    if act == "settables":
+        await state.set_state(Adm.tables)
+        return await cb.message.answer("Restoranda nechta stol bor? (raqam, masalan 12)", reply_markup=CANCEL_KB)
+    if act == "qr":
+        return await send_qr_cards(cb)
     if act == "contact":
         await state.set_state(Adm.contact)
         return await cb.message.answer("📞 Aloqa matnini yozing (telefon, manzil, ish vaqti):", reply_markup=CANCEL_KB)
@@ -919,6 +1065,29 @@ async def adm_fee(m: Message, state: FSMContext):
 async def adm_contact(m: Message, state: FSMContext):
     db.set_setting("contact", m.text.strip()[:1000])
     await adm_done(m, state, "✅ Aloqa matni saqlandi.")
+
+
+@router.message(Adm.tables, F.text)
+async def adm_tables(m: Message, state: FSMContext):
+    t = m.text.strip()
+    if not t.isdigit() or not 1 <= int(t) <= 200:
+        return await m.answer("1 dan 200 gacha raqam yozing.")
+    db.set_setting("tables", int(t))
+    await adm_done(m, state, f"✅ Stollar soni: {t}. Endi «🪑 Stollar va QR» → «🖨 QR kartalarni olish».")
+
+
+async def send_qr_cards(cb: CallbackQuery):
+    n = int(db.get_setting("tables") or 0)
+    me = await cb.bot.get_me()
+    await cb.message.answer(f"🖨 {n} ta QR karta tayyorlanmoqda... Har birini A6 yoki A5 qog‘ozga chop eting.")
+    files = [InputMediaDocument(media=BufferedInputFile(qr_cards.make_card(me.username, i, NAME), f"stol_{i}.png"))
+             for i in range(1, n + 1)]
+    for k in range(0, len(files), 10):
+        await cb.bot.send_media_group(cb.message.chat.id, files[k:k + 10])
+    links = [f"{i}: <code>{qr_cards.table_link(me.username, i)}</code>" for i in range(1, n + 1)]
+    for k in range(0, len(links), 40):
+        head = "📲 NFC stikerlar uchun havolalar (stikerga «URL» sifatida yozing):\n" if k == 0 else ""
+        await cb.message.answer(head + "\n".join(links[k:k + 40]))
 
 
 @router.message(ADMIN_STATES)

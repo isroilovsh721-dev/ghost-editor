@@ -8,7 +8,8 @@ import time
 os.environ.update(BOT_TOKEN="123:TEST", ADMIN_IDS="1", ORDERS_CHAT_ID="-100", OSHXONA_NAME="Test oshxona")
 import db  # noqa: E402
 
-db.DB_PATH = "/tmp/claude-0/s/684688865010/scratchpad/test_oshxona.db"
+import tempfile  # noqa: E402
+db.DB_PATH = os.path.join(tempfile.gettempdir(), "test_oshxona.db")
 if os.path.exists(db.DB_PATH):
     os.remove(db.DB_PATH)
 
@@ -210,6 +211,51 @@ async def main():
 
     await f(msg(CUST, B.B_ORDERS))
     expect("#1" in last_text(CUST), "buyurtmalarim ro‘yxati")
+
+    # --- stol rejimi (QR / NFC) ---
+    await f(cbq(ADMIN, "a:settables"))
+    await f(msg(ADMIN, "300"))
+    expect("200 gacha" in last_text(), "stollar soni chegaradan oshsa rad etiladi")
+    await f(msg(ADMIN, "8"))
+    expect(db.get_setting("tables") == "8", "stollar soni saqlandi")
+    T = 60
+    await f(msg(T, "/start table_9"))
+    expect("topilmadi" in last_text(T) and db.user_table(T) is None, "mavjud bo‘lmagan stol rad etiladi")
+    await f(msg(T, "/start table_5"))
+    expect("5-stol" in last_text(T) and db.user_table(T)[0] == 5, "QR orqali 5-stol rejimi yoqildi")
+    last_kb = [m for n, m in SENT if n == "SendMessage" and m.chat_id == T][-1].reply_markup
+    expect(any(b.text == B.B_WAITER for row in last_kb.keyboard for b in row), "stolda ofitsiant tugmasi bor")
+    await f(cbq(T, f"q:{its[0]['id']}:1"))
+    await f(cbq(T, "checkout"))
+    expect("5-stol" in last_text(T), "stol buyurtmasi manzil so‘ramaydi")
+    await f(msg(T, "Achchiq bo‘lmasin"))
+    to = db.user_orders(T)[0]
+    expect(to["kind"] == "table" and to["table_no"] == 5 and to["status"] == "new" and to["total"] == 35000,
+           "stol buyurtmasi saqlandi (yetkazish narxisiz)")
+    st = [m for n, m in SENT if n == "SendMessage" and "STOL 5" in (m.text or "")]
+    expect({m.chat_id for m in st} >= {GROUP, ADMIN}, "oshxonaga 'STOL 5' bo‘lib keldi")
+    await f(cbq(ADMIN, f"os:{to['id']}:on_way"))
+    expect(db.order(to["id"])["status"] == "new", "stol buyurtmasiga 'yo‘lda' holati qo‘yilmaydi")
+    await f(cbq(77, f"os:{to['id']}:accepted", chat=GROUP))
+    expect(db.order(to["id"])["status"] == "accepted" and "tayyorlanmoqda" in last_text(T), "stol: qabul qilindi")
+    await f(cbq(ADMIN, f"os:{to['id']}:served"))
+    expect(db.order(to["id"])["status"] == "served" and "stolingizga" in last_text(T), "stol: olib borildi")
+    await f(cbq(ADMIN, f"os:{to['id']}:done"))
+    expect(db.order(to["id"])["status"] == "done", "stol buyurtmasi yakunlandi")
+    await f(msg(T, B.B_WAITER))
+    expect(any("STOL 5" in (m.text or "") and "ofitsiant" in m.text for n, m in SENT if n == "SendMessage"
+               and m.chat_id == GROUP), "ofitsiant chaqiruvi oshxonaga bordi")
+    await f(msg(T, B.B_WAITER))
+    expect("yuborilgan" in last_text(T), "takroriy chaqiruv 60 soniya ichida yuborilmaydi")
+    await f(msg(T, B.B_BILL))
+    expect("35 000" in last_text(T), "hisob: bot orqali buyurtmalar jami ko‘rsatildi")
+    await f(cbq(77, f"wc:{T}:5", chat=GROUP))
+    expect("kelyapti" in last_text(T), "'Boryapman' bosilganda mijozga xabar")
+    await f(msg(T, B.B_LEAVE))
+    expect(db.user_table(T) is None, "stoldan chiqildi")
+    import qr_cards
+    png = qr_cards.make_card("test_bot", 3, "Test oshxona")
+    expect(png[:4] == b"\x89PNG" and qr_cards.table_link("test_bot", 3).endswith("start=table_3"), "QR karta yaratiladi")
 
     print("\nNATIJA:", "XATO BOR" if expect.failed else "hammasi o‘tdi")
     sys.exit(1 if expect.failed else 0)

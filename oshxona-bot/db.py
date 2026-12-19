@@ -63,6 +63,11 @@ CREATE TABLE IF NOT EXISTS posted (      -- buyurtma/bron xabarlari qaysi chatla
     message_id INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS user_tables (  -- mijoz QR/NFC orqali qaysi stolda o'tirgani
+    user_id INTEGER PRIMARY KEY,
+    table_no INTEGER NOT NULL,
+    since INTEGER NOT NULL
+);
 """
 
 DEFAULT_SETTINGS = {
@@ -70,7 +75,9 @@ DEFAULT_SETTINGS = {
     "card_owner": "",           # karta egasi
     "delivery_fee": "0",
     "contact": "📞 Aloqa uchun ma'lumot hali kiritilmagan.",
+    "tables": "0",              # stollar soni (QR kartalar uchun); 0 = hali kiritilmagan
 }
+TABLE_TTL = 4 * 3600            # stol rejimi 4 soatdan keyin o'z-o'zidan tugaydi
 
 
 def conn():
@@ -83,6 +90,9 @@ def conn():
 def init():
     with closing(conn()) as c, c:
         c.executescript(SCHEMA)
+        cols = {r[1] for r in c.execute("PRAGMA table_info(orders)")}
+        if "table_no" not in cols:
+            c.execute("ALTER TABLE orders ADD COLUMN table_no INTEGER")
         for k, v in DEFAULT_SETTINGS.items():
             c.execute("INSERT OR IGNORE INTO settings(key, value) VALUES (?, ?)", (k, v))
 
@@ -240,3 +250,29 @@ def posted(kind, ref_id):
     with closing(conn()) as c:
         return c.execute("SELECT chat_id, message_id FROM posted WHERE kind=? AND ref_id=?",
                          (kind, ref_id)).fetchall()
+
+
+# ---------- stol rejimi ----------
+def set_user_table(user_id, table_no):
+    with closing(conn()) as c, c:
+        c.execute("INSERT OR REPLACE INTO user_tables VALUES (?, ?, ?)", (user_id, table_no, int(time.time())))
+
+
+def user_table(user_id):
+    """(stol raqami, qachondan) yoki None — muddati o'tgan bo'lsa None."""
+    with closing(conn()) as c:
+        r = c.execute("SELECT table_no, since FROM user_tables WHERE user_id=?", (user_id,)).fetchone()
+    if not r or time.time() - r["since"] > TABLE_TTL:
+        return None
+    return r["table_no"], r["since"]
+
+
+def clear_user_table(user_id):
+    with closing(conn()) as c, c:
+        c.execute("DELETE FROM user_tables WHERE user_id=?", (user_id,))
+
+
+def table_orders(user_id, table_no, since):
+    with closing(conn()) as c:
+        return c.execute("SELECT * FROM orders WHERE user_id=? AND kind='table' AND table_no=? AND created>=? "
+                         "AND status!='rejected' ORDER BY id", (user_id, table_no, since)).fetchall()
