@@ -14,7 +14,7 @@ GOLD = "a shiny plain gold wrapper with no writing"
 SCENES = [
  ("s00", "[dramatically] Nega bu shokolad har doim ikkita bo‘lib keladi? Va nega uni bir vaqtlar butunlay boshqa nom bilan sotishgan?",
   f"A giant close-up of {BAR}, half out of {GOLD}, floating in dramatic golden light; a tiny puzzled stick-figure (round white head, red hoodie) stands below scratching his head, big question-mark-shaped swirls of caramel around him.",
-  {"hook": True, "trig": "nega"}),
+  {"hook": True, "trig": "boshqa"}),
  ("s01", "Hammasi Angliyaning Slau shahrida boshlanadi. Ming to‘qqiz yuz o‘ttiz ikkinchi yili Forrest Mars shu yerda kichik shokolad fabrikasini ochadi.",
   f"A foggy 1930s English town street with red-brick houses; {FORREST} proudly unlocks the doors of a small red-brick candy factory with a tall chimney. Morning mist, warm lamp light.",
   {"stamp": ["1932-YIL", "SLAU, ANGLIYA"]}),
