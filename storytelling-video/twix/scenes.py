@@ -27,7 +27,7 @@ SCENES = [
  ("s04", "Ming to‘qqiz yuz oltmish yettinchi yil. Twix dunyoga keladi: qarsildoq pechenye, yopishqoq karamel va sut shokoladi!",
   f"A shiny 1960s factory conveyor belt carrying rows of chocolate-covered biscuit bars; {CHEF} and stick-figure workers in white caps cheer; in the front, {BAR} glow like treasure. Sparkles, bright happy light.",
   {"stamp": ["1967-YIL", "TWIX TUG‘ILDI"], "flash": True}),
- ("s05", "Eng muhimi — bitta qadoqda ikkita tayoqcha. Bittasi o‘zingizga, bittasi do‘stingizga.",
+ ("s05", "Eng muhimi — bitta qadoqda ikkita tayoqcha. Bittasi o‘zingizga, bittasi do‘stingizga. Aytgancha, bu videoni ham shirinlikni yaxshi ko‘radigan do‘stingizga yuboring!",
   f"Two stick-figure friends (round white heads; one in a red hoodie, one in a yellow sweater) sit on a park bench sharing {BAR} from {GOLD}, each happily holding one bar. Autumn park, soft sunset light.",
   {}),
  ("s06", "Nomi qayerdan kelgan? Buni aniq hech kim bilmaydi. Taxminlarga ko‘ra, inglizcha «twin» — egizak va «biscuit» — pechenye so‘zlaridan.",
@@ -61,8 +61,9 @@ SCENES = [
   f"A giant globe at golden hour surrounded by happy stick-figure people of many countries, each holding one of two biscuit bars from {GOLD}; in the foreground the small 1930s red-brick factory glows warmly. Fireworks in the sky.",
   {"punchline": True, "trig": "ikkita"}),
 ]
-OUTRO_VO = ("Siz qaysi tayoqchani birinchi yeysiz: chapmi yoki o‘ngmi? Izohda yozing! Bunday qiziqarli tarixlar uchun "
-            "«Kreator Abdulaziz» sahifamizga obuna bo‘ling, layk bosing va do‘stlaringizga ulashing!")
+OUTRO_VO = ("Siz qaysi tayoqchani birinchi yeysiz: chapmi yoki o‘ngmi? Izohda yozing! Har kuni yangi brend tarixi "
+            "chiqadi, o‘tkazib yubormaslik uchun hoziroq «Kreator Abdulaziz» sahifasiga obuna bo‘ling va bu videoni "
+            "do‘stlaringizga yuboring!")
 
 VOICE_SUBS = [("Twix", "Tviks"), ("Raider", "Reyder"), ("«twin»", "«tvin»"), ("«biscuit»", "«biskit»")]
 def voice_text(n):
