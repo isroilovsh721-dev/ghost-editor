@@ -3,3 +3,4 @@
 | date (Tashkent) | content.json day | times | notes |
 |---|---|---|---|
 | 2026-12-17 | 1 | 12:00 (now), 13:00, 15:00, 18:00, 21:30 | first batch |
+| 2026-12-19 | 2 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled |
