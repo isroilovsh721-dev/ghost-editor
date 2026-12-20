@@ -19,7 +19,7 @@ Roblox uslubidagi 3D twist-hikoyalar, **inglizcha**, AQSh auditoriyasi. Doimiy q
 - **Shorts**: 60 soniyagacha, birinchi soniyadan hook, loop qilsa bo'ladigan tugatish.
 - **Sarlavha**: 5–10 variant, 60 belgidan oshmasin, qiziqish uyg'otsin, lekin aldamasin (clickbait emas).
 - **Tavsif (description)**: birinchi 2 qatorda asosiy kalit so'zlar, keyin batafsil, timecode, havolalar.
-- **Teglar**: 10–15 ta, o'zbek va rus/ingliz tilidagi qidiruv so'zlari aralash.
+- **Teglar**: 10–15 ta, kanal tilida (Blocky Twist Tales uchun — inglizcha qidiruv so'zlari).
 - **Thumbnail g'oyasi**: 2–3 so'zli katta matn, yuz ifodasi, rang kontrasti; kerak bo'lsa rasm generatsiyasi uchun prompt.
 - **Kanal strategiyasi**: mavzu rubrikalari, chiqish jadvali, playlistlar.
 
