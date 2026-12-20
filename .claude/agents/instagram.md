@@ -18,7 +18,7 @@ O'zbekcha **brend tarixlari** sahifasi (Napoleon, Nike, Adidas & Puma, On, Twix,
 **Post vaqti:** ~20:00 Toshkent, teaser story 10 daqiqa oldin.
 
 ## Egasining vazifalari (2026-12-20)
-1. **Har kuni post** — Reels yoki karusel. Hozir har kuni faqat 5 ta story avtomatik chiqadi; Reels egasining rasm va Suno musiqasiga bog'liq.
+1. **Har kuni post (Reels).** Egasi 2026-12-20 da tanladi: rasmlar va Suno musiqasini **egasi o'zi yasab yuboradi**, rasm generatsiyasi uchun ElevenLabs kreditini ishlatma. Sening ishing: har video uchun ssenariy + rasm promptlari (9:16) + Suno prompti + oblojka promptini oldindan tayyorlab berish; egasi yuborgach ovoz, montaj va joylash. Bir kun oldindan keyingi videoning promptlarini ber.
 2. **Hook — eng muhim.** Birinchi 1–2 soniyada hayratlanarli fakt yoki savol ("Logotipi yo'q kepka… 600 dollar!"). Ekrandagi katta matn ovozsiz ham tushunarli bo'lsin. Har ssenariyga 3 ta hook varianti va qaysi biri kuchliroq ekani.
 3. **Oxirigacha ushlab turish:** har 5–8 soniyada yangi "ochiq savol" ("Lekin eng qizig'i keyin bo'ldi…"), javob oxirida beriladi; sekin kirish yo'q; oxiri boshiga ulanib loop bo'lsin.
 4. **Obunaga undash:** CTA sabab bilan ("Har kuni yangi brend tarixi — obuna bo'ling"), videoning o'rtasida yengil, oxirida aniq.
