@@ -5,6 +5,7 @@ Ishlatish:
     python3 telegram/post.py            # navbatdagi postni joylaydi
     python3 telegram/post.py --dry-run  # nima joylanishini ko'rsatadi, yubormaydi
     python3 telegram/post.py --check    # bot tokeni va kanalga admin huquqini tekshiradi
+    python3 telegram/post.py --extra    # extra_posts.json dan navbatdagi matn/so'rovnoma postini joylaydi
 
 Bot tokeni TELEGRAM_BOT_TOKEN muhit o'zgaruvchisidan olinadi (muhit sozlamalarida
 egasi o'zi kiritadi, chatga yozilmaydi). Tokenni hech qachon chop etma.
@@ -90,8 +91,42 @@ def video_meta(path):
     return s["width"], s["height"], int(float(j["format"]["duration"]))
 
 
+def log_post(slug, link):
+    log = HERE / "log.md"
+    if not log.exists():
+        log.write_text("# Telegram kanal jurnali (@creator_abdulaziz_ai)\n\n| sana (Toshkent) | slug | havola |\n|---|---|---|\n")
+    with open(log, "a") as f:
+        f.write(f"| {datetime.now(TASHKENT):%Y-%m-%d %H:%M} | {slug} | {link} |\n")
+
+
+def post_extra(dry):
+    posts = json.loads((HERE / "extra_posts.json").read_text())
+    done = posted_slugs()
+    nxt = next((p for p in posts if p["slug"] not in done), None)
+    if nxt is None:
+        print("Navbatda post qolmadi.")
+        return
+    if dry:
+        print(f"Navbatdagi: {nxt['slug']} ({nxt['type']})\n\n{nxt.get('text_html') or nxt.get('question')}")
+        for o in nxt.get("options", []):
+            print(" -", o)
+        return
+    if nxt["type"] == "poll":
+        msg = api("sendPoll", json={"chat_id": CHANNEL, "question": nxt["question"],
+                                    "options": [{"text": o} for o in nxt["options"]], "is_anonymous": True})
+    else:
+        msg = api("sendMessage", json={"chat_id": CHANNEL, "text": nxt["text_html"], "parse_mode": "HTML",
+                                       "link_preview_options": {"is_disabled": True}})
+    link = f"https://t.me/{CHANNEL.lstrip('@')}/{msg['message_id']}"
+    log_post(nxt["slug"], link)
+    print(f"Joylandi: {nxt['slug']} -> {link}")
+
+
 def main():
     args = sys.argv[1:]
+    if "--extra" in args:
+        post_extra("--dry-run" in args)
+        return
     if "--check" in args:
         me = api("getMe")
         admins = api("getChatAdministrators", data={"chat_id": CHANNEL})
@@ -121,11 +156,7 @@ def main():
                                          "supports_streaming": "true", "width": w, "height": h, "duration": d},
                       files={"video": ("video.mp4", f, "video/mp4")})
     link = f"https://t.me/{CHANNEL.lstrip('@')}/{msg['message_id']}"
-    log = HERE / "log.md"
-    if not log.exists():
-        log.write_text("# Telegram kanal jurnali (@creator_abdulaziz_ai)\n\n| sana (Toshkent) | slug | havola |\n|---|---|---|\n")
-    with open(log, "a") as f:
-        f.write(f"| {datetime.now(TASHKENT):%Y-%m-%d %H:%M} | {nxt['slug']} | {link} |\n")
+    log_post(nxt["slug"], link)
     print(f"Joylandi: {nxt['slug']} -> {link}")
 
 

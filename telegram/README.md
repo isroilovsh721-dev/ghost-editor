@@ -20,3 +20,6 @@ Keyin `telegram/log.md` ni commit va push qiling.
 
 ## Avtomatik jadval
 Har kuni **20:47 (Toshkent)** da bitta post chiqadi (rejalashtirilgan vazifa "Telegram kanal: kunlik post"). Bir kunda bittadan ortiq chiqmaydi. Qo'lda `post.py` ni ishga tushirmang, aks holda o'sha kungi post ikkinchisi bilan almashib ketadi.
+
+## Qo'shimcha postlar (fakt va so'rovnomalar)
+`extra_posts.json` — videolar orasida chiqadigan matnli postlar va so'rovnomalar. Har kuni **12:23 (Toshkent)** da bittasi avtomatik chiqadi (`python3 telegram/post.py --extra`). Strategiya: `STRATEGIYA.md`.

@@ -6,7 +6,7 @@ Har bir hodim — `.claude/agents/` papkasidagi alohida agent. Ular o'zbek tilid
 |---|---|---|
 | Instagram (@creator.abdulaziz) | `instagram.md` | Reels ssenariysi, caption, hashtag, karusel, stories, kontent reja |
 | YouTube (Blocky Twist Tales) | `youtube.md` | Video ssenariysi, Shorts, sarlavha, tavsif, teg, thumbnail g'oyasi |
-| Telegram (Creator Abdulaziz kanali) | `telegram.md` | Kanal postlari, so'rovnoma, kanal tavsifi, post rejasi, o'sish g'oyalari |
+| Max — Telegram (Creator Abdulaziz kanali) | `telegram.md` | Kanal postlari, so'rovnoma, kanal tavsifi, post rejasi, o'sish g'oyalari |
 
 ## Qanday ishlatish
 
