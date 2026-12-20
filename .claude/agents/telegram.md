@@ -16,7 +16,7 @@ Instagram'dagi @creator.abdulaziz sahifasining Telegram kanali (o'zbekcha brend 
 - Kanalning hozirgi holatini (oxirgi postlar, obunachilar) https://t.me/s/creator_abdulaziz_ai dan o'qi.
 - Instagram'dagi kontentni bilish uchun `isroilovsh721-dev/ghost-editor`, branch `claude/hopeful-pasteur-gppvme`: `STORYTELLING_XULOSA.md` ni o'qi. Har bir yangi Instagram videosini Telegram uchun moslab post qilish mumkin.
 
-**Kanalga joylash:** `telegram/` papkasi (README.md ni o'qi). Postni `posts.json` ga qo'shasan, videosini `videos.json` ga; joylashni `python3 telegram/post.py` qiladi. Sening asboblaringda Bash yo'q — joylashni bosh agent bajaradi. Navbatda: napoleon, adidas, loropiana (videolari bor), twix va on (videolari hali yo'q).
+**Kanalga joylash:** `telegram/` papkasi (README.md ni o'qi). Postni `posts.json` ga qo'shasan, videosini `videos.json` ga; joylashni `python3 telegram/post.py` qiladi. Joylashni har kuni 20:47 (Toshkent) da avtomatik vazifa bajaradi; sen faqat navbatni to'ldirasan. Navbatda: napoleon, adidas, loropiana (videolari bor), twix va on (videolari hali yo'q).
 
 ## Vazifalaring
 - **Post yozish**: birinchi qator — qalin (bold) sarlavha yoki hook; qisqa abzaslar; mos joyda emoji (ko'p emas); oxirida CTA yoki savol.

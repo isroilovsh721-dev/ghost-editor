@@ -17,3 +17,6 @@ Keyin `telegram/log.md` ni commit va push qiling.
 - `TELEGRAM_BOT_TOKEN` muhit o'zgaruvchisi (egasi muhit sozlamalarida o'zi kiritadi; chatga yozilmaydi).
 - Bot kanalga admin qilib qo'shilgan, "Post messages" huquqi bilan.
 - Tarmoq: `api.telegram.org`, `gcdn.picsart.com` ruxsat etilgan.
+
+## Avtomatik jadval
+Har kuni **20:47 (Toshkent)** da bitta post chiqadi (rejalashtirilgan vazifa "Telegram kanal: kunlik post"). Bir kunda bittadan ortiq chiqmaydi. Qo'lda `post.py` ni ishga tushirmang, aks holda o'sha kungi post ikkinchisi bilan almashib ketadi.
