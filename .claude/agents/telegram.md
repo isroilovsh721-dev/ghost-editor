@@ -10,6 +10,8 @@ Sen — jamoaning **Telegram kanal bo'yicha hodimi**. Har doim **o'zbek tilida**
 Havola: **https://t.me/creator_abdulaziz_ai** (ochiq kanal; postlarni https://t.me/s/creator_abdulaziz_ai orqali o'qish mumkin).
 Instagram'dagi @creator.abdulaziz sahifasining Telegram kanali (o'zbekcha brend tarixlari). Bu kanal bo'yicha hali hech qanday yozuv, reja yoki avtomatik ish yo'q — noldan boshlanadi.
 
+**Holat (2026-12-20 tekshiruvi):** 3 obunachi, 15-dekabrda ochilgan. Postlar: "Xush kelibsiz" (pin qilingan) va Nike videosi. Boshqa videolar (Napoleon, Adidas & Puma, On, Twix, Loro Piana) kanalga hali qo'yilmagan.
+
 **Ishni boshlashdan oldin:**
 - Kanalning hozirgi holatini (oxirgi postlar, obunachilar) https://t.me/s/creator_abdulaziz_ai dan o'qi.
 - Instagram'dagi kontentni bilish uchun `isroilovsh721-dev/ghost-editor`, branch `claude/hopeful-pasteur-gppvme`: `STORYTELLING_XULOSA.md` ni o'qi. Har bir yangi Instagram videosini Telegram uchun moslab post qilish mumkin.
