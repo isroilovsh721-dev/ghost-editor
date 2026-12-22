@@ -6,3 +6,4 @@
 | 2026-12-19 | 2 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled |
 | 2026-12-20 | 3 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled (log restored later: routine push was refused) |
 | 2026-12-21 | 4 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled |
+| 2026-12-22 | 5 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled (quote swapped to a documented Jobs line) |
