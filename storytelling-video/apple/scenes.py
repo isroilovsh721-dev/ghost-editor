@@ -38,33 +38,42 @@ SCENES = [
  ("s08", "[dramatically] Va eng qiziq joyi: Jobs o‘zi yaratgan kompaniyadan haydaladi!",
   f"A long corporate boardroom table with stern stick-figure executives in dark suits, all pointing toward the door; {JOBS} walks out carrying a cardboard box with his things, head down. Rain outside the big windows, cold blue light.",
   {"stamp": ["1985-YIL", "HAYDALDI"], "shake": 10, "flash": True}),
- ("s09", "Lekin u taslim bo‘lmaydi: yangi NeXT kompaniyasini ochadi va Pixar studiyasini sotib oladi.",
+ ("s09", "Asoschisini haydab yuborgan kompaniya haqida bilmaydigan do‘stingizga videoni hoziroq yuboring — davomi yanada qiziq!",
+  "Two stick-figure friends (round white heads; one in a red hoodie, one in a green jacket) on a cozy sofa; one shows his smartphone screen to the other, who drops his jaw in surprise. A half-eaten red apple fruit on the coffee table. Cozy room, warm lamp light.",
+  {}),
+ ("s10", "Lekin u taslim bo‘lmaydi: yangi NeXT kompaniyasini ochadi va Pixar studiyasini sotib oladi.",
   f"{JOBS} stands confidently between two scenes: on the left a sleek black cube-shaped computer on a desk in a minimalist office; on the right an animation studio with stick-figure animators drawing a cute desk lamp character on big screens. Hopeful morning light.",
   {}),
- ("s10", "Bu orada Apple qulay boshlaydi. Ming to‘qqiz yuz to‘qson yettinchi yilga kelib kompaniya bankrotlik yoqasida edi.",
+ ("s11", "Bu orada Apple qulay boshlaydi. Ming to‘qqiz yuz to‘qson yettinchi yilga kelib kompaniya bankrotlik yoqasida edi.",
   "A gloomy empty corporate office: a giant red apple fruit with a bite taken out is cracking and wilting on a pedestal, a sales chart on the wall crashes down, worried stick-figure employees in suits hold their heads. Dark stormy light through the windows.",
   {"stamp": ["1997-YIL", "BANKROTLIK YOQASIDA"], "shake": 8}),
- ("s11", "Apple NeXTni sotib oladi va Jobs uyga qaytadi!",
+ ("s12", "Apple NeXTni sotib oladi va Jobs uyga qaytadi!",
   f"{JOBS_OLD} walks back through big glass doors of a corporate campus, sunlight streaming behind him, stick-figure employees lining the hallway clapping and cheering. Triumphant warm light.",
   {"flash": True, "trig": "qaytadi"}),
- ("s12", "Hatto eng katta raqib Microsoft ham Applega bir yuz ellik million dollar sarmoya kiritadi.",
+ ("s13", "Hatto eng katta raqib Microsoft ham Applega bir yuz ellik million dollar sarmoya kiritadi.",
   f"A big conference stage: {JOBS_OLD} stands under a huge projection screen that shows the face of another stick-figure businessman (round white head, neat brown hair, big round glasses, light blue sweater) smiling down; the audience gasps in surprise. A giant check-shaped piece of paper with no writing hangs to the side.",
   {"badge": "QIZIQ FAKT"}),
- ("s13", "Keyin ketma-ket zarbalar: rang-barang iMac va cho‘ntakka ming qo‘shiq sig‘adigan iPod.",
+ ("s14", "Keyin ketma-ket zarbalar: rang-barang iMac va cho‘ntakka ming qo‘shiq sig‘adigan iPod.",
   f"{JOBS_OLD} on a stage beside a row of colorful translucent egg-shaped desktop computers (blue, orange, green, purple), and he pulls a small white music player with a round wheel out of his jeans pocket; music notes and white earphone cables swirl around. Bright, playful light.",
   {"stamp": ["1998–2001", "iMac • iPod"]}),
- ("s14", "[excited] Ikki ming yettinchi yil! Jobs sahnaga chiqib, iPhone'ni ko‘rsatadi!",
+ ("s15", "[excited] Ikki ming yettinchi yil! Jobs sahnaga chiqib, iPhone'ni ko‘rsatadi!",
   f"{JOBS_OLD} on a dark stage under a single spotlight holds up a sleek black touchscreen smartphone glowing with colorful app icons; a huge audience of stick figures rises from their seats, camera flashes everywhere.",
   {"stamp": ["2007-YIL", "iPHONE"], "flash": True, "punch": True, "trig": "ko‘rsatadi"}),
- ("s15", "Ikki ming o‘n birinchi yili Jobs vafot etadi. Ammo uning kompaniyasi to‘xtamaydi.",
+ ("s16", "Ikki ming o‘n birinchi yili Jobs vafot etadi. Ammo uning kompaniyasi to‘xtamaydi.",
   "A quiet respectful scene at dusk: in front of a glass storefront, stick-figure people leave flowers, candles and red apple fruits on the ground. A soft warm sunset, calm and dignified mood.",
   {"stamp": ["2011-YIL"]}),
- ("s16", "Ikki ming o‘n sakkizinchi yili Apple qiymati bir trillion dollarga yetgan birinchi Amerika kompaniyasi bo‘ladi. Hammasi esa... bitta garajdan boshlangan.",
+ ("s17", "Ikki ming o‘n sakkizinchi yili Apple qiymati bir trillion dollarga yetgan birinchi Amerika kompaniyasi bo‘ladi. Hammasi esa... bitta garajdan boshlangan.",
   f"A giant glowing ring-shaped modern office campus surrounded by green trees seen from above at golden hour, fireworks above it; in the foreground a tiny old garage with the open door, where young {JOBS} and {WOZ} wave happily.",
   {"stamp": ["2018-YIL", "1 TRILLION $"], "punchline": True, "trig": "garajdan"}),
 ]
-OUTRO_VO = ("Sizga yoqdimi? Bunday qiziqarli tarixlarni o‘tkazib yubormaslik uchun «Kreator Abdulaziz» "
-            "sahifamizga obuna bo‘ling, layk bosing va do‘stlaringizga ulashing!")
+OUTRO_VO = ("Keyingi videoda qaysi brend tarixini xohlaysiz? Izohda yozing! "
+            "Har kuni yangi brend tarixi — hoziroq «Kreator Abdulaziz» sahifasiga obuna bo‘ling va videoni "
+            "do‘stlaringizga yuboring!")
+
+COVER = (f"Thumbnail-style composition: a giant shiny red apple fruit with one bite taken out glowing in the centre under a golden spotlight, "
+         f"a tiny old 1970s garage with an open door at its base, and {JOBS_OLD} peeking from the right side with a surprised face. "
+         "Deep dark navy background with soft golden light. Keep the top fifth of the image and a lower-third band plain and calm "
+         "(space for a title). Bold, high contrast, eye-catching.")
 
 VOICE_SUBS = [("Voznyak", "Voznyak"), ("iPhone'ni", "ayfonni"), ("iPod", "aypod"), ("iMac", "aymak"), ("NeXT", "Nekst")]
 def voice_text(n):
@@ -80,7 +89,7 @@ if __name__ == "__main__":
            "Har bir promptni generatorga to‘liq qo‘ying. Rasmlarni shu raqamlar bilan nomlab yuboring (01.png, 02.png ...).", ""]
     for i, (k, n, p, fx) in enumerate(SCENES, 1):
         out += [f"===== {i:02d} =====", STYLE + p, ""]
-    out += ["===== SUNO (musiqa) =====", SUNO, ""]
+    out += ["===== OBLOJKA =====", STYLE + COVER, ""]
     open("prompts.txt", "w").write("\n".join(out))
     import re
     words = sum(len(re.findall(r"\w+", re.sub(r"\[.*?\]", "", n))) for _, n, _, _ in SCENES) + len(OUTRO_VO.split())
