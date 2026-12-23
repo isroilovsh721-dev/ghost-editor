@@ -34,3 +34,6 @@ library/toolchain/
 
 # Style library loops and posters (scripts/style_page.py previews; rebuilt from styles/registry.json, synced with the library)
 library/style-previews/
+
+# hisobchi: oshxona hisobi (pul maʼlumoti), hech qachon gitga tushmaydi
+hisobchi/data/
