@@ -8,3 +8,4 @@
 | 2026-12-21 | 4 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled |
 | 2026-12-22 | 5 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled (quote swapped to a documented Jobs line) |
 | 2026-12-23 | 6 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled |
+| 2026-12-24 | 7 | 09:00, 12:30, 15:00, 18:00, 21:30 | scheduled (content.json used up: write days 8-14 next run) |
