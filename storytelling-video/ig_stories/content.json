@@ -3,45 +3,241 @@
   "days": [
     {
       "fact": "Coca-Cola 1886-yilda sotuvga chiqqanda, birinchi yili kuniga o‘rtacha atigi 9 stakan sotilgan.",
-      "quiz": {"q": "Qaysi brendning nomi «yaxshi o‘yna» degan ma’noni beradi?", "opts": ["LEGO", "Mattel", "Hasbro"], "a": 0,
-               "why": "LEGO — daniyacha «leg godt», ya’ni «yaxshi o‘yna» so‘zlaridan olingan."},
-      "quote": {"text": "Qo‘rqoqlar umuman boshlamagan, zaiflar yo‘lda qolib ketgan. Qolganlar — biz.", "who": "Fil Nayt, Nike asoschisi"}
+      "quiz": {
+        "q": "Qaysi brendning nomi «yaxshi o‘yna» degan ma’noni beradi?",
+        "opts": [
+          "LEGO",
+          "Mattel",
+          "Hasbro"
+        ],
+        "a": 0,
+        "why": "LEGO — daniyacha «leg godt», ya’ni «yaxshi o‘yna» so‘zlaridan olingan."
+      },
+      "quote": {
+        "text": "Qo‘rqoqlar umuman boshlamagan, zaiflar yo‘lda qolib ketgan. Qolganlar — biz.",
+        "who": "Fil Nayt, Nike asoschisi"
+      }
     },
     {
       "fact": "Apple’ning 1976-yildagi birinchi logotipida olma daraxti ostida o‘tirgan Isaak Nyuton tasvirlangan edi.",
-      "quiz": {"q": "Amazon dastlab qanday nomlangan?", "opts": ["Bookstar", "Cadabra", "WebMart"], "a": 1,
-               "why": "Jeff Bezos 1994-yilda kompaniyani «Cadabra» deb ro‘yxatdan o‘tkazgan, keyin nomini Amazon’ga o‘zgartirgan."},
-      "quote": {"text": "Brendingiz — siz xonada yo‘qligingizda odamlar siz haqingizda aytadigan gap.", "who": "Jeff Bezos, Amazon asoschisi"}
+      "quiz": {
+        "q": "Amazon dastlab qanday nomlangan?",
+        "opts": [
+          "Bookstar",
+          "Cadabra",
+          "WebMart"
+        ],
+        "a": 1,
+        "why": "Jeff Bezos 1994-yilda kompaniyani «Cadabra» deb ro‘yxatdan o‘tkazgan, keyin nomini Amazon’ga o‘zgartirgan."
+      },
+      "quote": {
+        "text": "Brendingiz — siz xonada yo‘qligingizda odamlar siz haqingizda aytadigan gap.",
+        "who": "Jeff Bezos, Amazon asoschisi"
+      }
     },
     {
       "fact": "Samsung 1938-yilda telefon emas, quritilgan baliq, sabzavot va lag‘mon savdosi bilan boshlangan.",
-      "quiz": {"q": "Starbucks nomi qayerdan olingan?", "opts": ["Asoschining familiyasi", "Kofe navi", "«Mobi Dik» romani"], "a": 2,
-               "why": "Nom «Mobi Dik» romanidagi kema shturmani Starbak ismidan olingan."},
-      "quote": {"text": "Qila olaman deb o‘ylaysizmi, qila olmayman deb o‘ylaysizmi — ikkala holda ham haqsiz.", "who": "Genri Ford, Ford asoschisi"}
+      "quiz": {
+        "q": "Starbucks nomi qayerdan olingan?",
+        "opts": [
+          "Asoschining familiyasi",
+          "Kofe navi",
+          "«Mobi Dik» romani"
+        ],
+        "a": 2,
+        "why": "Nom «Mobi Dik» romanidagi kema shturmani Starbak ismidan olingan."
+      },
+      "quote": {
+        "text": "Qila olaman deb o‘ylaysizmi, qila olmayman deb o‘ylaysizmi — ikkala holda ham haqsiz.",
+        "who": "Genri Ford, Ford asoschisi"
+      }
     },
     {
       "fact": "Nokia 1865-yilda qog‘oz fabrikasi bo‘lib ochilgan, keyin rezina etik va kabel ishlab chiqargan.",
-      "quiz": {"q": "Nike logotipi (swoosh) necha dollarga chizilgan?", "opts": ["35 $", "3 500 $", "35 000 $"], "a": 0,
-               "why": "1971-yilda talaba Kerolin Devidson uni atigi 35 dollarga chizgan."},
-      "quote": {"text": "Omad — terning mevasi. Qancha ko‘p ter to‘ksangiz, shuncha omadli bo‘lasiz.", "who": "Rey Krok, McDonald’s"}
+      "quiz": {
+        "q": "Nike logotipi (swoosh) necha dollarga chizilgan?",
+        "opts": [
+          "35 $",
+          "3 500 $",
+          "35 000 $"
+        ],
+        "a": 0,
+        "why": "1971-yilda talaba Kerolin Devidson uni atigi 35 dollarga chizgan."
+      },
+      "quote": {
+        "text": "Omad — terning mevasi. Qancha ko‘p ter to‘ksangiz, shuncha omadli bo‘lasiz.",
+        "who": "Rey Krok, McDonald’s"
+      }
     },
     {
       "fact": "Google nomi «googol» so‘zidan olingan: bu 1 raqamidan keyin 100 ta nol yozilgan son.",
-      "quiz": {"q": "Qaysi kompaniya 1889-yilda o‘yin kartalari ishlab chiqarishdan boshlagan?", "opts": ["Sega", "Sony", "Nintendo"], "a": 2,
-               "why": "Nintendo Kiotoda qo‘lda chizilgan «hanafuda» kartalari bilan ish boshlagan."},
-      "quote": {"text": "Vaqtingiz cheklangan, uni birovning hayotini yashab isrof qilmang.", "who": "Stiv Jobs, Stenford nutqi (2005)"}
+      "quiz": {
+        "q": "Qaysi kompaniya 1889-yilda o‘yin kartalari ishlab chiqarishdan boshlagan?",
+        "opts": [
+          "Sega",
+          "Sony",
+          "Nintendo"
+        ],
+        "a": 2,
+        "why": "Nintendo Kiotoda qo‘lda chizilgan «hanafuda» kartalari bilan ish boshlagan."
+      },
+      "quote": {
+        "text": "Vaqtingiz cheklangan, uni birovning hayotini yashab isrof qilmang.",
+        "who": "Stiv Jobs, Stenford nutqi (2005)"
+      }
     },
     {
       "fact": "Toyota avtomobildan oldin to‘quv dastgohlari ishlab chiqargan kompaniya edi.",
-      "quiz": {"q": "IKEA nomidagi «I» va «K» harflari nimani bildiradi?", "opts": ["Shahar nomini", "Asoschining ism-familiyasini", "Mebel turini"], "a": 1,
-               "why": "I va K — asoschi Ingvar Kamprad, E va A — u o‘sgan ferma va qishloq nomlari."},
-      "quote": {"text": "Muvaffaqiyat — 99 foiz muvaffaqiyatsizlikdan iborat.", "who": "Soichiro Honda, Honda asoschisi"}
+      "quiz": {
+        "q": "IKEA nomidagi «I» va «K» harflari nimani bildiradi?",
+        "opts": [
+          "Shahar nomini",
+          "Asoschining ism-familiyasini",
+          "Mebel turini"
+        ],
+        "a": 1,
+        "why": "I va K — asoschi Ingvar Kamprad, E va A — u o‘sgan ferma va qishloq nomlari."
+      },
+      "quote": {
+        "text": "Muvaffaqiyat — 99 foiz muvaffaqiyatsizlikdan iborat.",
+        "who": "Soichiro Honda, Honda asoschisi"
+      }
     },
     {
       "fact": "McDonald’s’ni dunyo tarmog‘iga aylantirgan Rey Krok bu ishni 52 yoshida, milkshake mikserlari sotuvchisi bo‘lib yurganida boshlagan.",
-      "quiz": {"q": "Pepsi dastlab qanday nomlangan?", "opts": ["Brad’s Drink", "Cola Royal", "Pep Water"], "a": 0,
-               "why": "1893-yilda dorixonachi Kaleb Bredhem uni «Brad’s Drink» deb atagan."},
-      "quote": {"text": "Yangilik yetakchini ergashuvchidan ajratib turadi.", "who": "Stiv Jobs, Apple asoschisi"}
+      "quiz": {
+        "q": "Pepsi dastlab qanday nomlangan?",
+        "opts": [
+          "Brad’s Drink",
+          "Cola Royal",
+          "Pep Water"
+        ],
+        "a": 0,
+        "why": "1893-yilda dorixonachi Kaleb Bredhem uni «Brad’s Drink» deb atagan."
+      },
+      "quote": {
+        "text": "Yangilik yetakchini ergashuvchidan ajratib turadi.",
+        "who": "Stiv Jobs, Apple asoschisi"
+      }
+    },
+    {
+      "fact": "Adidas va Puma'ni aka-uka Adolf va Rudolf Dassler ochgan: ular janjallashib, bitta shaharda ikki raqib kompaniya qurgan.",
+      "quiz": {
+        "q": "Instagram ilovasi dastlab qanday nomlangan?",
+        "opts": [
+          "PhotoBox",
+          "Burbn",
+          "Snapgram"
+        ],
+        "a": 1,
+        "why": "Kevin Sistrom 2010-yilda «Burbn» ilovasini qayta ishlab, Instagram'ni yaratgan."
+      },
+      "quote": {
+        "text": "Faqat uxlayotgan odamgina xato qilmaydi.",
+        "who": "Ingvar Kamprad, IKEA asoschisi"
+      }
+    },
+    {
+      "fact": "LEGO 1932-yilda yog‘och o‘yinchoqlardan boshlagan; mashhur plastik g‘ishtchalar ancha keyin paydo bo‘lgan.",
+      "quiz": {
+        "q": "Coca-Cola retseptini kim yaratgan?",
+        "opts": [
+          "Kaleb Bredhem",
+          "Genri Ford",
+          "Jon Pemberton"
+        ],
+        "a": 2,
+        "why": "1886-yilda dorixonachi Jon Pemberton Atlanta shahrida bu ichimlik retseptini yaratgan."
+      },
+      "quote": {
+        "text": "Obro‘ qozonish uchun 20 yil kerak, uni yo‘qotish uchun esa 5 daqiqa yetadi.",
+        "who": "Uorren Baffet, Berkshire Hathaway"
+      }
+    },
+    {
+      "fact": "YouTube'dagi birinchi video 2005-yilda yuklangan «Me at the zoo» — hayvonot bog‘ida olingan 19 soniyalik lavha.",
+      "quiz": {
+        "q": "Mercedes-Benz nomidagi «Mercedes» kim bo‘lgan?",
+        "opts": [
+          "Bir qizaloq",
+          "Shahar nomi",
+          "Daryo nomi"
+        ],
+        "a": 0,
+        "why": "Mercedes — avtomobil savdogari Emil Yellinekning qizining ismi."
+      },
+      "quote": {
+        "text": "Biror ish yetarlicha muhim bo‘lsa, imkoniyat sizga qarshi bo‘lsa ham uni qilasiz.",
+        "who": "Ilon Mask, Tesla va SpaceX"
+      }
+    },
+    {
+      "fact": "Enzo Ferrari o‘z kompaniyasini ochishdan oldin Alfa Romeo poyga jamoasida haydovchi bo‘lgan.",
+      "quiz": {
+        "q": "Twitter logotipidagi qush qanday nomlangan?",
+        "opts": [
+          "Tweety",
+          "Larry",
+          "Jack"
+        ],
+        "a": 1,
+        "why": "Qush basketbolchi Larri Berd sharafiga «Larry» deb atalgan."
+      },
+      "quote": {
+        "text": "Bugun qiyin, ertaga undan ham qiyin, lekin indinga quyoshli bo‘ladi.",
+        "who": "Jek Ma, Alibaba asoschisi"
+      }
+    },
+    {
+      "fact": "Netflix 1997-yilda DVD disklarni pochta orqali ijaraga beruvchi xizmat sifatida boshlagan.",
+      "quiz": {
+        "q": "Qaysi brend Kentukkidagi yo‘l bo‘yi kafesidan boshlangan?",
+        "opts": [
+          "Burger King",
+          "Subway",
+          "KFC"
+        ],
+        "a": 2,
+        "why": "Polkovnik Sanders tovuq retseptini Korbin shahridagi yo‘l bo‘yi kafesida sotishdan boshlagan."
+      },
+      "quote": {
+        "text": "Eng katta xavf — hech qanday xavfga bormaslik.",
+        "who": "Mark Sukerberg, Facebook asoschisi"
+      }
+    },
+    {
+      "fact": "Colgate 1806-yilda Nyu-Yorkda tish pastasi emas, sovun va sham sotishdan boshlagan.",
+      "quiz": {
+        "q": "Häagen-Dazs muzqaymog‘i qaysi davlatda yaratilgan?",
+        "opts": [
+          "AQSH",
+          "Daniya",
+          "Shvetsiya"
+        ],
+        "a": 0,
+        "why": "Nomi daniyachaga o‘xshasa ham, u 1960-yilda Nyu-Yorkda yaratilgan; nomi o‘ylab topilgan."
+      },
+      "quote": {
+        "text": "Eng norozi mijozlaringiz — eng katta o‘rganish manbangiz.",
+        "who": "Bill Geyts, Microsoft asoschisi"
+      }
+    },
+    {
+      "fact": "Amazon logotipidagi o‘q «A» harfidan «Z» harfigacha boradi: do‘konda hamma narsa bor degan ma’no.",
+      "quiz": {
+        "q": "Qaysi brend dastlab «Blue Ribbon Sports» deb nomlangan?",
+        "opts": [
+          "Adidas",
+          "Nike",
+          "Reebok"
+        ],
+        "a": 1,
+        "why": "Fil Nayt va Bill Bauerman 1964-yilda Blue Ribbon Sports'ni ochgan, 1971-yilda u Nike bo‘lgan."
+      },
+      "quote": {
+        "text": "Biznes imkoniyatlari avtobusga o‘xshaydi: har doim keyingisi keladi.",
+        "who": "Richard Brenson, Virgin asoschisi"
+      }
     }
   ]
 }
