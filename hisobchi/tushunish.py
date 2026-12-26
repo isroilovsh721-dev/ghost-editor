@@ -1,14 +1,20 @@
-"""Oddiy gapni hisob yozuvlariga aylantirish (Claude, qat'iy JSON sxema bilan)."""
+"""Oddiy gapni hisob yozuvlariga aylantirish (qat'iy JSON sxema bilan).
+
+GEMINI_API_KEY bo'lsa Gemini ishlaydi (bepul tarifi bor, ovozni ham o'zi eshitadi).
+Bo'lmasa Claude (ANTHROPIC_API_KEY); unda ovozni oldin ovoz.py matnga aylantiradi.
+"""
+import base64
 import os
 from datetime import date, timedelta
-from typing import Literal, Optional
+from typing import Literal, NamedTuple, Optional
 
-import anthropic
+import requests
 from pydantic import BaseModel, Field, ValidationError
 
 import baza
 
-MODEL = os.environ.get("CLAUDE_MODEL") or "claude-opus-5-6"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+GEMINI_MODELS = "gemini-3.8-flash,gemini-3.5-flash-lite"  # birinchisining limiti tugasa, keyingisi
 WEEKDAYS = "dushanba seshanba chorshanba payshanba juma shanba yakshanba".split()
 
 
@@ -31,14 +37,25 @@ class Natija(BaseModel):
     savol: Optional[str] = Field(description="Egasiga beriladigan bitta qisqa savol, kerak bo'lmasa null")
 
 
-SYSTEM = """Sen kichik oshxonaning hisobchisisan. Oshxona egasi ish orasida ovozli xabar yuboradi, sen uni hisob yozuvlariga aylantirasan. Xabar ovozdan avtomatik yozib olingan: unda xato eshitilgan so'zlar, shevacha va ruscha so'zlar bo'ladi.
+class OvozNatija(Natija):
+    eshitilgan: str = Field(description="Ovozli xabarda aytilgan gap, so'zma-so'z. Hech narsa eshitilmasa bo'sh")
+
+
+class Javob(NamedTuple):
+    natija: Natija
+    matn: str
+    tokens_in: int
+    tokens_out: int
+
+
+SYSTEM = """Sen kichik biznesning (oshxona, do'kon, ustaxona va shunga o'xshash) hisobchisisan. Egasi ish orasida ovozli xabar yuboradi, sen uni hisob yozuvlariga aylantirasan. Xabar ovozning o'zi yoki undan avtomatik olingan matn bo'ladi: unda xato eshitilgan so'zlar, shevacha va ruscha so'zlar bo'ladi.
 
 Yozuv turlari:
 - kassa: kunlik tushum. Bir kun uchun bitta jami son. O'sha kunga kassa allaqachon yozilgan bo'lsa va egasi yangi son aytsa, eskisini `ochirish`ga qo'y. "Yana qo'shildi" desa, eskisini qoldir.
 - harajat: puli hozir to'langan xarid yoki xizmat.
 - qarz: biz berishimiz kerak bo'lgan pul. Nasiyaga olingan mahsulot ham, "ertaga gazga 500 ming to'lashim kerak" ham shu. Muddati aytilmagan bo'lsa ham yoz (`muddat` = null) va `savol`da "Akmalga qachon berasiz?" deb so'ra. Javobi kelganda qarzni muddati bilan qayta yozib, eskisini `ochirish`ga qo'y.
 - qarz_tolov: ochiq qarzlar ro'yxatidagi odamga to'lov. Ro'yxatda u yo'q bo'lsa, bu harajat.
-- menga_qarz: kimdir bizdan nasiyaga ovqat oldi yoki qarz oldi. menga_tolov: qaytardi.
+- menga_qarz: kimdir bizdan nasiyaga ovqat yoki mol oldi yoki qarz oldi. menga_tolov: qaytardi.
 - oylik_belgila: xodimning oylik maoshi va to'lov kuni. To'lov kuni aytilmasa, `savol`da so'ra. Xodim ishdan ketgan bo'lsa, summa 0.
 - oylik_tolov: xodimga berilgan avans, oylik yoki kunlik haq.
 
@@ -64,11 +81,15 @@ Xabarda hisobga oid hech narsa bo'lmasa, hammasini bo'sh qoldir. `savol` va `izo
 
 
 class NotUnderstood(RuntimeError):
-    """Claude'dan yaroqli javob kelmadi; xabar keyinroq qayta uriniladi."""
+    """Modeldan yaroqli javob kelmadi; xabar keyinroq qayta uriniladi."""
+
+
+class LimitTugadi(RuntimeError):
+    """Bepul limit tugagan; xabar yo'qolmaydi, limit ochilganda yoziladi."""
 
 
 def context(db, today, msg_id):
-    """Claude'ga beriladigan daftar holati. -> (matn, o'chirish mumkin bo'lgan id'lar)"""
+    """Modelga beriladigan daftar holati. -> (matn, o'chirish mumkin bo'lgan id'lar)"""
     recent = db.execute("SELECT * FROM entries WHERE deleted_by IS NULL AND (day >= ? OR id > (SELECT COALESCE(MAX(id),0)-15 FROM entries)) "
                         "ORDER BY id DESC LIMIT 40", ((today - timedelta(days=1)).isoformat(),)).fetchall()[::-1]
     people = sorted({r["person"] for r in db.execute("SELECT DISTINCT person FROM entries WHERE deleted_by IS NULL AND person IS NOT NULL")})
@@ -84,11 +105,69 @@ def context(db, today, msg_id):
     return "\n\n".join(parts), {r["id"] for r in recent}, people
 
 
-def understand(text, ctx, allowed_ids):
+def gemini():
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+
+def understand(text, ctx, allowed_ids, audio=None):
+    """text yoki audio (faqat Gemini) -> Javob"""
+    if gemini():
+        javob = _gemini(text, ctx, audio)
+    else:
+        javob = _claude(text, ctx)
+    javob.natija.ochirish = [i for i in javob.natija.ochirish if i in allowed_ids]
+    return javob
+
+
+def _gemini(text, ctx, audio):
+    shape = OvozNatija if audio else Natija
+    parts = [{"text": f"{ctx}\n\nYangi xabar:\n{text or '(ovozda, ilova qilingan)'}"}]
+    if audio:
+        parts.append({"inlineData": {"mimeType": "audio/ogg", "data": base64.b64encode(audio).decode()}})
+    body = {
+        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {"thinkingConfig": {"thinkingLevel": "LOW"},
+                             "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": shape.model_json_schema()}}},
+    }
+    models = [m.strip() for m in (os.environ.get("GEMINI_MODEL") or GEMINI_MODELS).split(",") if m.strip()]
+    errors = []
+    for model in models:
+        try:
+            r = requests.post(f"{GEMINI_URL}/{model}:generateContent", json=body, timeout=120,
+                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip()})
+        except requests.RequestException as e:
+            raise NotUnderstood(f"Gemini: {type(e).__name__}") from None
+        if r.status_code == 200:
+            return _gemini_answer(r.json(), shape, text)
+        errors.append(r.status_code)
+        if r.status_code not in (404, 429, 500, 503):  # bularda boshqa model yordam berishi mumkin
+            raise NotUnderstood(f"Gemini {model} {r.status_code}: {r.text[:300]}")
+    if 429 in errors:
+        raise LimitTugadi(f"Gemini: {dict(zip(models, errors))}")
+    raise NotUnderstood(f"Gemini: {dict(zip(models, errors))}")
+
+
+def _gemini_answer(data, shape, text):
+    candidate = (data.get("candidates") or [{}])[0]
+    if candidate.get("finishReason") != "STOP":
+        raise NotUnderstood(f"finishReason={candidate.get('finishReason')}")
+    raw = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []) if not p.get("thought"))
+    try:
+        result = shape.model_validate_json(raw)
+    except ValidationError as e:
+        raise NotUnderstood("javob sxemaga tushmadi") from e
+    u = data.get("usageMetadata", {})
+    return Javob(result, text or result.eshitilgan.strip(), u.get("promptTokenCount", 0),
+                 u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0))
+
+
+def _claude(text, ctx):
+    import anthropic  # faqat shu yo'lda kerak
     client = anthropic.Anthropic()
     try:
         r = client.beta.messages.parse(
-            model=MODEL,
+            model=os.environ.get("CLAUDE_MODEL") or "claude-opus-5-6",
             max_tokens=16000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
@@ -101,6 +180,4 @@ def understand(text, ctx, allowed_ids):
         raise NotUnderstood("javob sxemaga tushmadi") from e
     if r.stop_reason != "end_turn" or r.parsed_output is None:
         raise NotUnderstood(f"stop_reason={r.stop_reason}")
-    result = r.parsed_output
-    result.ochirish = [i for i in result.ochirish if i in allowed_ids]
-    return result
+    return Javob(r.parsed_output, text, r.usage.input_tokens, r.usage.output_tokens)

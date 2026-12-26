@@ -4,6 +4,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY *.py ./
-ENV HISOBCHI_DB=/data/hisob.db PYTHONUNBUFFERED=1
+ENV HISOBCHI_DATA=/data PYTHONUNBUFFERED=1
 VOLUME /data
 CMD ["python", "bot.py"]

@@ -1,6 +1,6 @@
 """Hisob daftari: SQLite baza, qarz va oylik hisobi, hisobot matnlari.
 
-Bitta bot = bitta oshxona. Yozuv turlari (entries.kind):
+Bitta fayl = bitta biznes (fayllarni mijozlar.py ochadi). Yozuv turlari (entries.kind):
     kassa          kunlik tushum (kun bo'yicha jami)
     harajat        hozir to'langan xarajat
     qarz           biz berishimiz kerak bo'lgan pul (nasiyaga olingan mahsulot, to'lanadigan ijara...)
@@ -24,11 +24,10 @@ CASH_OUT = ("harajat", "qarz_tolov", "oylik_tolov")
 MONTHS = "yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr".split()
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS members (chat_id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE IF NOT EXISTS sent (key TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY, chat_id INTEGER, message_id INTEGER, payload TEXT,
-    status TEXT DEFAULT 'yangi',        -- yangi -> yozildi (javob ketmagan) -> tayyor | xato (qayta uriniladi) | tashlandi
+    status TEXT DEFAULT 'yangi',        -- yangi -> yozildi (javob ketmagan) -> tayyor | xato (qayta uriniladi) | limit (AI limiti ochilishini kutadi) | tashlandi
     attempts INTEGER DEFAULT 0, retry_at REAL DEFAULT 0, text TEXT, reply TEXT, undoable INTEGER DEFAULT 0,
     UNIQUE (chat_id, message_id));
 CREATE TABLE IF NOT EXISTS entries (
