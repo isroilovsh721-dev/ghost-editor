@@ -17,3 +17,19 @@ ma'lumot 2026-12-11 da tugaydi, shuning uchun 23-dekabrdagi savdo sinovga kirmag
 Ma'lumot (Hugging Face): `bunqi/OANDA_XAUUSD_Gold` (`60/` papkasi → `dl/a/`),
 `zaidsheikh0315/xauusd-historical-candles-2004-2026` (`1H.parquet` → `dl/b/`).
 Ishga tushirish: `pip install pandas numpy pyarrow`, keyin `python qosh_tub.py`.
+
+# 2-sinov: H1 daraja, M5/M15 kirish, kichik stop (2026-12-27)
+
+Qoidalar `h1_m5_kirish.py` boshida. OANDA, M5 kirish, buy, xarajat $0.40.
+"Stop >= $2" filtri birinchi natijadan KEYIN qo'shilgan (r=$0.02 bo'lgan savdo -44R bergani uchun).
+
+| TP | Savdo | Win rate | O'rtacha | Tasodifiy kirish |
+|---|---|---|---|---|
+| 2R, filtrsiz | 728 | 35.6% | -0.088R | -0.107R |
+| 2R, stop >= $2 | 679 | 35.9% | +0.003R | |
+| 3R, stop >= $2 | 648 | 29.6% | +0.111R (±0.141) | -0.075R |
+| 5R, stop >= $2 | 598 | 20.7% | +0.169R (±0.195) | -0.057R |
+
+5R davrlar bo'yicha: 2006-2012 +0.52R, 2013-2018 -0.03R, 2019-2023 +0.22R, 2024-2026 -0.17R.
+5R: maxDD 33R, ketma-ket 30 zarar. Bir nechta TP va TF sinalgan, eng yaxshisi tasodif bo'lishi mumkin.
+M5 ma'lumoti: `5/` papkasi -> `dl/a5/`, `5m.parquet` -> `dl/b/`.

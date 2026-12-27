@@ -11,7 +11,7 @@ def loadA():
 def loadB(): return clean(pd.read_parquet('dl/b/1H.parquet'))
 def clean(d):
     d=d.drop_duplicates('time').sort_values('time').reset_index(drop=True)
-    d=d[(d.high>=d[['open','close']].max(axis=1))&(d.low<=d[['open','close']].min(axis=1))&(d.low>0)].reset_index(drop=True)
+    d=d[(d.high>=d[['open','close']].max(axis=1))&(d.low<=d[['open','close']].min(axis=1))&(d.low!=0)].reset_index(drop=True)
     pc=d.close.shift(); tr=np.maximum(d.high,pc)-np.minimum(d.low,pc)
     d['atr']=tr.rolling(14).mean(); d['t']=pd.to_datetime(d.time,unit='s'); return d
 def flip(d):
