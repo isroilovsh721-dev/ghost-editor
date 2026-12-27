@@ -27,7 +27,7 @@ Manfiy balans — hisob-kitob: amalda hisob nolda yopiladi. 1:2 da spreadsiz nol
 | B | −$489 (24.2%) | −$336 (20.2%) |
 | C | −$356 (28.2%) | +$13 (33.5%) |
 
-2023–2025 dagi kichik foyda tasodifdan farq qilmaydi. Spread $0.55 bo'lsa: A +$7, C −$150.
+2023–2025 dagi kichik foyda tasodifdan farq qilmaydi. Uning katta qismi bitta savdodan: 2023-01-12, SL taxminan $19 (A da +$34, C da +$32). Usiz A +$7, C −$19. Spread $0.55 bo'lsa: A +$7, C −$150.
 
 ## Tekshiruvlar
 - Tasodifiy kirish spreadsiz 33–34% yutdi, ya'ni dvigatel xolis.
