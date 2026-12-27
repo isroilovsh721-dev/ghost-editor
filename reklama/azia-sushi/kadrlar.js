@@ -1,23 +1,13 @@
-const F=[];
-F.push(()=>`<rect width="1080" height="1920" fill="${C.nori}"/><path d="M540 0L150 1920H930Z" fill="#fff" opacity=".045"/><ellipse cx="540" cy="1440" rx="260" ry="46" fill="#000" opacity=".35"/>
-${grain(540,1120,13,-38)}${text('Hammasi bitta',540,400,98,C.rice)}${text('donadan',540,515,98,C.salmon)}${text('boshlanadi',540,630,98,C.salmon)}`);
-F.push(()=>{const r=rng(9);let g='';for(let i=0;i<1100;i++){const t=i/1100,a=t*21+r()*.55,d=170+Math.pow(t,1.15)*1000+r()*110;g+=grain(540+Math.cos(a)*d,960+Math.sin(a)*d,1+t*2.7,a*57.3+90+r()*30-15,r()>.25?C.rice:'#FFE3CF')}
-return `<rect width="1080" height="1920" fill="${C.red}"/><circle cx="540" cy="960" r="640" fill="${C.salmon}" opacity=".45"/>${g}<circle cx="540" cy="960" r="150" fill="${C.nori}"/>`});
-F.push(()=>{const r=rng(4);let rice='';for(let i=0;i<420;i++)rice+=grain(-262+r()*524,-262+r()*524,1.05,r()*180,r()>.3?C.rice:'#fff');
-const slab=(w,h,top,side,side2,t,dx=0,dy=0,extra='')=>{let k=t*.7071*2;return `<g transform="translate(${dx} ${dy})"><path d="M${-w} ${h}L${w} ${h}L${w} ${-h}L${w+k} ${-h+k}L${w+k} ${h+k}L${-w+k} ${h+k}Z" fill="${side}"/><path d="M${w} ${h}L${w} ${-h}L${w+k} ${-h+k}L${w+k} ${h+k}Z" fill="${side2}"/><rect x="${-w}" y="${-h}" width="${2*w}" height="${2*h}" fill="${top}"/>${extra}</g>`};
-let str='';for(let i=-250;i<260;i+=62)str+=`<path d="M${i} -70Q${i+44} 0 ${i} 70" stroke="${C.salmon2}" stroke-width="13" fill="none"/>`;
-const lab=(t,y,left)=>`<g><path d="M${left?70:1010} ${y+22}H${left?330:750}" stroke="${C.nori}" stroke-width="5"/><text x="${left?70:1010}" y="${y}" font-size="50" fill="${C.nori}" text-anchor="${left?'start':'end'}">${t}</text></g>`;
-return `<rect width="1080" height="1920" fill="${C.cream}"/><ellipse cx="540" cy="1650" rx="430" ry="110" fill="${C.nori}" opacity=".12"/>
-${iso(1420,slab(290,290,C.nori2,C.nori,'#0B1511',12,0,0,`<path d="M-290-150H290M-290 0H290M-290 150H290" stroke="${C.nori}" stroke-width="8"/>`))}
-${iso(1110,slab(275,275,C.rice2,'#D9C6A5','#C9B48F',34,0,0,rice))}
-${iso(790,slab(275,72,C.salmon,'#D94F26','#C24420',54,0,0,str))}
-${iso(520,slab(275,34,C.cuc,C.cuc2,'#2E6230',46,0,-62)+slab(275,34,C.avo,C.avo2,'#66852B',46,0,62))}
-${lab('Bodring',400,false)}${lab('Avokado',390,true)}${lab('Losos',690,true)}${lab('Guruch',1025,false)}${lab('Nori',1290,true)}`});
-F.push(()=>`<rect width="1080" height="1920" fill="${C.avo}"/><path d="M0 1130H1080V1920H0Z" fill="${C.avo2}"/>
-${piece(250,790,.92,3)}${piece(560,1040,1.06,5)}${piece(905,1370,1.2,8)}
-<g transform="translate(400 900) rotate(39)"><path d="M-760-230H330C400-230 440-190 452-128L-760-20Z" fill="${C.steel}"/><path d="M-760-62L452-140L452-128L-760-20Z" fill="${C.steel2}"/></g>
-<g stroke="${C.rice}" stroke-width="14" stroke-linecap="round"><path d="M890 860L960 770M960 930L1040 880M800 820L830 720"/></g>
-${text('Chiq!',335,1690,170,C.rice,'transform="rotate(-6 335 1690)"')}`);
-F.push(()=>`<rect width="1080" height="1920" fill="${C.red}"/><circle cx="540" cy="760" r="450" fill="${C.salmon}"/><ellipse cx="560" cy="800" rx="336" ry="336" fill="#000" opacity=".16"/>
-<g transform="translate(540 760) scale(1.62)">${face(12)}</g>${stick(812,600,1230,150)}${stick(858,712,1290,330)}
-${text('AZIA',540,1405,190,C.rice)}${text('SUSHI',540,1580,190,C.rice)}${text('Bitta donadan katta ta’mgacha',540,1680,46,C.rice)}`);
+const F=[], bg=c=>`<rect width="1080" height="1920" fill="${c}"/>`;
+const at=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+const photo=(f,x,y,w,h,pos='xMidYMid')=>`<svg x="${x}" y="${y}" width="${w}" height="${h}"><image href="img/${f}" width="${w}" height="${h}" preserveAspectRatio="${pos} slice"/></svg>`;
+F.push(()=>`${bg(B.o)}<circle cx="540" cy="1130" r="420" fill="${B.o2}"/><ellipse cx="540" cy="1470" rx="250" ry="42" fill="${B.o3}"/>${grain(540,1130,13,-38)}${text('Hammasi bitta',540,400,98,B.k)}${text('donadan',540,515,98,B.c)}${text('boshlanadi',540,630,98,B.c)}`);
+F.push(()=>{const r=rng(9);let g='';for(let i=0;i<1100;i++){const t=i/1100,a=t*21+r()*.55,d=170+Math.pow(t,1.15)*1000+r()*110;g+=grain(540+Math.cos(a)*d,960+Math.sin(a)*d,1+t*2.7,a*57.3+90+r()*30-15,r()>.25?C.rice:'#FFE3CF')}return `${bg(B.k)}<circle cx="540" cy="960" r="620" fill="#2A1A0E"/>${g}<circle cx="540" cy="960" r="140" fill="${B.o}"/>`});
+F.push(()=>{const lab=(t,y,l)=>`<path d="M${l?60:1020} ${y+22}H${l?290:790}" stroke="${B.k}" stroke-width="5"/><text x="${l?60:1020}" y="${y}" font-size="46" fill="${B.k}" text-anchor="${l?'start':'end'}">${t}</text>`;
+return `${bg(B.c)}<ellipse cx="540" cy="1690" rx="330" ry="70" fill="${B.k}" opacity=".12"/>${at(540,1330,1.25,noriTube())}${at(540,1060,1.25,riceDisc())}${at(540,790,1.25,cap())}${at(540,480,1.25,sauce())}${at(540,330,1.25,sesame(34,3,'#E9B872'))}${lab('Kunjut',215,true)}${lab('Sous',440,false)}${lab('Krem',700,true)}${lab('Guruch',1010,false)}${lab('Nori',1310,true)}`});
+F.push(()=>`${bg(B.o)}<circle cx="540" cy="1040" r="480" fill="${B.o2}"/><path d="M515 0H565L556 640H524Z" fill="${B.sauce}"/><path d="M528 0L532 620" stroke="${B.sauce2}" stroke-width="10"/>${roll(540,950,2.05)}`);
+F.push(()=>`${bg(B.o)}${photo('zal.jpg',0,480,1080,1440)}${text('Bu endi',540,235,120,B.k)}${text('rasm emas',540,370,120,B.c)}`);
+F.push(()=>{const tag=(t,x,y)=>{const w=t.length*48+110;return `<rect x="${x}" y="${y}" width="${w}" height="112" rx="56" fill="${B.o}"/><text x="${x+w/2}" y="${y+77}" font-size="58" fill="${B.k}" text-anchor="middle">${t}</text>`};
+return `${bg(B.k)}${photo('tray.jpg',0,0,1080,632)}${photo('ramen.jpg',0,644,1080,632)}${photo('set.jpg',0,1288,1080,632,'xMidYMax')}${tag('Rollar',50,480)}${tag('Ramen',50,1124)}${tag('Setlar',50,1700)}`});
+F.push(()=>{const row=(a,b,y)=>`<text x="110" y="${y}" font-size="38" fill="${B.k}" opacity=".75">${a}</text><text x="970" y="${y+4}" font-size="50" fill="${B.k}" text-anchor="end">${b}</text><path d="M110 ${y+44}H970" stroke="${B.k}" stroke-width="4"/>`;
+return `${bg(B.o)}<circle cx="540" cy="470" r="330" fill="${B.o2}"/>${roll(540,410,1.12)}${logo(540,1060,.4)}${row('Ish vaqti','09:00 – 00:00',1390)}${row('Buyurtma','91 149 90 70',1500)}${row('Manzil','Charxiy 5',1610)}`});
