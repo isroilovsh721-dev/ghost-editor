@@ -61,3 +61,18 @@ $100 hisob, har savdoda $0.50 risk (qo'shilmasdan), OANDA:
 
 2-manbada butun davr -$15 atrofida. Ustunlik topilmadi. SMC, SND, ICT variantlari tanlov davridayoq minusda.
 ICT sessiyalari UTC deb olingan; 2-manbaning vaqt zonasi tasdiqlanmagan.
+
+# 5-sinov: Alchemist (Malaysian SNR), TP 1:2 (2026-12-27)
+
+Rasmiy qoida topilmadi; ochiq qo'llanmalar tavsifidan o'zimizning talqin, `alchemist.py` boshida.
+8 variantdan 2006-2018 da tanlangani: D1 > H4 > H1, Quasimodo kirish, roadblock filtri bilan.
+$100 hisob, har savdoda $0.50 risk (qo'shilmasdan):
+
+| | Savdo | Yutgan | Yutqazgan | Sof | Eng katta pasayish |
+|---|---|---|---|---|---|
+| OANDA 2006-2026 | 208 | 83 | 125 | +$13.1 | $3.9 |
+| OANDA 2019-2026 (ko'rilmagan) | 80 | 31 | 49 | +$4.2 | $3.3 |
+| 2-manba 2004-2026-01 | 193 | 65 | 128 | -$6.3 | $13.3 |
+| 2-manba 2019-2026-01 | 56 | 19 | 37 | -$1.5 | $7.2 |
+
+Ikki manba bir-birini tasdiqlamadi. H4 > H1 > M15 ning 4 varianti ham ikkala manbada minusda.
