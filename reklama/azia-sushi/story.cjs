@@ -1,0 +1,4 @@
+// OUT=papka FR=reklama_kadrlari node story.cjs [sinov]
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const jobs=[],D=[6,7,6];D.forEach((d,n)=>{fs.mkdirSync(`${process.env.OUT}/${n+1}`,{recursive:true});if(process.argv[2])[.5,1.4,2.4,3.6,d-.1].forEach((t,i)=>jobs.push([n,t,i]));else for(let i=0;i<d*30;i++)jobs.push([n,i/30,i])});let k=0;
+await Promise.all([...Array(4)].map(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('XATO',e.message));await p.goto('file://'+__dirname+'/story.html');await p.evaluate(async()=>{await document.fonts.load('800 50px D');await zal.decode()});
+while(k<jobs.length){const[n,t,i]=jobs[k++];await p.evaluate(([n,t,d])=>story(n,t,d),[n,t,'file://'+process.env.FR]);await p.screenshot({path:`${process.env.OUT}/${n+1}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:96})}await b.close()}))})()
