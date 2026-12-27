@@ -48,3 +48,16 @@ Qoidalar `snr_smc.py` boshida. OANDA, buy+sell birga, xarajat $0.40, stop >= $2.
 
 D, M15: buy +0.109R (232), tasodifiy buy +0.121R; sell +0.003R (254), tasodifiy sell -0.071R.
 2-manbada D, M15: +0.034R ±0.127 (496). Tasodifdan ishonchli ustunlik topilmadi.
+
+# 4-sinov: indikatorsiz SMC / SND / SNR / ICT, TP 1:2 (2026-12-27)
+
+Qoidalar `price_action.py` boshida. 7 variantdan 2006-2018 da bittasi tanlandi: Malaysian SNR (RBS/SBR), H4 zona, H1 kirish.
+$100 hisob, har savdoda $0.50 risk (qo'shilmasdan), OANDA:
+
+| | Savdo | Yutgan | Yutqazgan | Sof |
+|---|---|---|---|---|
+| 2006-2026 | 790 | 301 | 489 | +$23.4 |
+| 2019-2026 (ko'rilmagan) | 307 | 108 | 199 | -$1.4 |
+
+2-manbada butun davr -$15 atrofida. Ustunlik topilmadi. SMC, SND, ICT variantlari tanlov davridayoq minusda.
+ICT sessiyalari UTC deb olingan; 2-manbaning vaqt zonasi tasdiqlanmagan.
