@@ -1,0 +1,56 @@
+//@version=6
+// Oltin Squeeze H4: siqilish -> portlash. XAUUSD, 4 soatlik grafik, TP 1:2.
+// Signal faqat sham YOPILGANDA hisoblanadi, kirish keyingi sham ochilishida.
+strategy("Oltin Squeeze H4 (1:2)", overlay=true, initial_capital=10000, pyramiding=0, process_orders_on_close=false, commission_type=strategy.commission.cash_per_contract, commission_value=0.2, margin_long=1, margin_short=1, max_labels_count=300)
+
+riskPct  = input.float(0.5, "Risk, balansdan %", minval=0.1, maxval=2.0, step=0.1)
+atrMult  = input.float(1.5, "Stop: ATR x", step=0.1)
+rr       = input.float(2.0, "TP: R", step=0.5)
+useBuy   = input.bool(true, "Buy")
+useSell  = input.bool(true, "Sell")
+minStop  = input.float(2.0, "Eng kichik stop, $")
+
+// 1) Katta trend: oxirgi YOPILGAN kunlik sham
+dTrend() =>
+    e20 = ta.ema(close, 20)
+    e50 = ta.ema(close, 50)
+    close > e50 and e20 > e50 ? 1 : close < e50 and e20 < e50 ? -1 : 0
+trend = request.security(syminfo.tickerid, "D", dTrend()[1], lookahead=barmerge.lookahead_on)
+
+// 2) Siqilish: Bollinger kengligi / ATR oxirgi 100 shamning eng tor 25% ida
+basis = ta.sma(close, 20)
+dev   = ta.stdev(close, 20, false)
+upper = basis + 2 * dev
+lower = basis - 2 * dev
+atrV  = ta.sma(ta.tr(true), 14)
+w     = dev / atrV
+q25   = ta.percentile_linear_interpolation(w, 100, 25)
+tight = w <= q25 ? 1.0 : 0.0
+squeeze = ta.highest(tight, 5)[1] > 0
+
+// 3) Impuls
+[macdLine, signalLine, hist] = ta.macd(close, 12, 26, 9)
+
+stopDist = atrMult * atrV
+ready = barstate.isconfirmed and timeframe.isminutes and timeframe.multiplier == 240 and strategy.position_size == 0 and stopDist >= minStop
+buySig  = ready and useBuy and trend == 1 and squeeze and close > upper and hist > 0
+sellSig = ready and useSell and trend == -1 and squeeze and close < lower and hist < 0
+
+qty   = strategy.equity * riskPct / 100 / (stopDist * syminfo.pointvalue)
+ticks = stopDist / syminfo.mintick
+
+if buySig
+    strategy.entry("Buy", strategy.long, qty=qty)
+    strategy.exit("Buy chiqish", "Buy", profit=ticks * rr, loss=ticks)
+    label.new(bar_index, low, "BUY", style=label.style_label_up, color=color.teal, textcolor=color.white)
+    alert("XAUUSD BUY | narx " + str.tostring(close, "#.##") + " | SL ~" + str.tostring(close - stopDist, "#.##") + " | TP ~" + str.tostring(close + rr * stopDist, "#.##"), alert.freq_once_per_bar_close)
+if sellSig
+    strategy.entry("Sell", strategy.short, qty=qty)
+    strategy.exit("Sell chiqish", "Sell", profit=ticks * rr, loss=ticks)
+    label.new(bar_index, high, "SELL", style=label.style_label_down, color=color.red, textcolor=color.white)
+    alert("XAUUSD SELL | narx " + str.tostring(close, "#.##") + " | SL ~" + str.tostring(close + stopDist, "#.##") + " | TP ~" + str.tostring(close - rr * stopDist, "#.##"), alert.freq_once_per_bar_close)
+
+pU = plot(upper, "Yuqori band", color=color.new(color.blue, 40))
+pL = plot(lower, "Pastki band", color=color.new(color.blue, 40))
+fill(pU, pL, color=tight > 0 ? color.new(color.orange, 75) : color.new(color.blue, 95), title="Siqilish")
+bgcolor(trend == 1 ? color.new(color.teal, 95) : trend == -1 ? color.new(color.red, 95) : na)
